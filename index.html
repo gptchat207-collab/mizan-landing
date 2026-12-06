@@ -1342,16 +1342,9 @@ body.mz-lb-open { overflow: hidden; }
     .mz-strip .mz-strip-line span + span { padding-inline-start: 24px; }
     .mz-strip .mz-strip-line span + span::before { inset-inline-start: 9px; }
 }
-/* ---------- the banner band ends, the card band starts ---------- */
-#features { position: relative; padding-top: 140px; }
-#features::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    inset-inline: calc(-1 * var(--file-pad-x, 24px));
-    height: 1px;
-    background: #E0D6BC;
-}
+/* ---------- the statement block ends, the login card follows directly ---------- */
+#features { position: relative; padding-top: 0; }
+#features::before { content: none; display: none; }
 #features > .mz-sec:first-child { margin-top: 0; }
 
 /* ---------- login card: the form itself, framed on the app navy ---------- */
