@@ -1,8 +1,8 @@
 {
-  "version": "2.5.4",
-  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.4.zip",
-  "sha256": "537a8c068d153d147df0a28ff0ef242a37df80d58dcd769a220887e212aaf259",
-  "size": 1222057,
-  "notes": "فحص تلقائي للتحديث وتنبيه في الجرس وزر واحد، وآخر فحص يبقى ظاهراً",
+  "version": "2.5.5",
+  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.5.zip",
+  "sha256": "8402f412334ab69aadf87c4591f793cd34f6ff13e9a77452f96fe46028a38504",
+  "size": 1222640,
+  "notes": "رسالة تأكيد ونصوص تحديث بسيطة وواضحة",
   "minNode": "20.17.0"
 }
