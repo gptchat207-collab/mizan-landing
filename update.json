@@ -1,8 +1,8 @@
 {
-  "version": "2.5.3",
-  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.3.zip",
-  "sha256": "a5267d4e4153f6934181909b224b882161db06a526a00bcd82d0f04a843a3a9b",
-  "size": 1220230,
-  "notes": "إصلاح نافذة الأوامر السوداء: تشغيل وإيقاف وتحديث بلا أي نافذة، والأخطاء في نافذة رسالة",
+  "version": "2.5.4",
+  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.4.zip",
+  "sha256": "537a8c068d153d147df0a28ff0ef242a37df80d58dcd769a220887e212aaf259",
+  "size": 1222057,
+  "notes": "فحص تلقائي للتحديث وتنبيه في الجرس وزر واحد، وآخر فحص يبقى ظاهراً",
   "minNode": "20.17.0"
 }
