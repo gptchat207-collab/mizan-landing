@@ -1,9 +1,9 @@
 {
-  "version": "2.5.8",
-  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.8.zip",
-  "sha256": "265c8d5b79ecef9595c1c27080d04312a946b0f32bd13ba600049702d206c2c6",
-  "size": 1227921,
-  "notes": "التحديث بيحافظ على بيانات المكتب في مكانها، والبرنامج بيرجع لوحده بعد التحديث",
+  "version": "2.5.9",
+  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.9.zip",
+  "sha256": "a40a09bba8bb3090c06d907ec8c6962f4f42d1b481b54761aa99dc71f3e2a549",
+  "size": 1232839,
+  "notes": "التحديث بيشتغل بعد ما تنقل مجلد البرنامج من قرص لقرص، وبيصلح الاختصارات لوحده",
   "minNode": "20.17.0",
-  "installer": "Mizan-Windows-2.5.8.zip"
+  "installer": "Mizan-Windows-2.5.9.zip"
 }
