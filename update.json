@@ -1,9 +1,9 @@
 {
-  "version": "2.5.9",
-  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.9.zip",
-  "sha256": "a40a09bba8bb3090c06d907ec8c6962f4f42d1b481b54761aa99dc71f3e2a549",
-  "size": 1232839,
-  "notes": "التحديث بيشتغل بعد ما تنقل مجلد البرنامج من قرص لقرص، وبيصلح الاختصارات لوحده",
+  "version": "2.5.10",
+  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.10.zip",
+  "sha256": "78c681c8146d00ffefbcb7c58212d5b36595716748fdfcee29099ece2b18f24f",
+  "size": 1238972,
+  "notes": "الأرشيف بقى مقفول، وحذف الملف المؤرشف للمالك بس، ومصادقة بخطوتين للمالك (اختيارية وقت الإعداد) واسترجاع كلمة السر بكود من التطبيق",
   "minNode": "20.17.0",
-  "installer": "Mizan-Windows-2.5.9.zip"
+  "installer": "Mizan-Windows-2.5.10.zip"
 }
