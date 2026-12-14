@@ -1,6 +1,6 @@
 {
-  "version": "2.5.15",
-  "installer": "Mizan-Windows-2.5.15.zip",
+  "version": "2.5.16",
+  "installer": "Mizan-Windows-2.5.16.zip",
   "date": "2026-12-14",
   "note": "الصفحة تقرأ هذا الملف للنسخة المعروضة وزر التنزيل. تحديث البرنامج من داخل البرنامج يقرأ update.json وحده."
 }
