@@ -1,9 +1,9 @@
 {
-  "version": "2.5.18",
-  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.18.zip",
-  "sha256": "dacc26cfc03fa83e080fd41216295f7dfbaa81fd9dce7ce995ff721d5221c2e2",
-  "size": 1276880,
+  "version": "2.5.19",
+  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.19.zip",
+  "sha256": "1139c8e9c73413b72f0df6b7ad4807d389aaf261746eddac1358a752e9a8c9df",
+  "size": 1278918,
   "minNode": "20.17.0",
-  "installer": "Mizan-Windows-2.5.18.zip",
-  "notes": "إصلاح سقوط المشغّل RUN.vbs قبل فتح النافذة (Type mismatch)، وإصلاح بقاء الخادم وإعادة الفتح: المشغّل بيسلّم رسالته في ملف منفصل، وملف النتيجة بقى سطرين، وكل قيمة بتتقرا كنص وبتتأكد إنها رقم قبل التحويل. ونفس الإصلاح في STOP.vbs، ولو مفيش منفذ صالح RUN.vbs يقول السبب بدل ما يفتح رابط غلط."
+  "installer": "Mizan-Windows-2.5.19.zip",
+  "notes": "إصلاح فتح النافذة: البرنامج بيفتح نافذة تطبيق بملف مستقل جوه مجلد البرنامج (window-profile) وما بيفتحش ملف المتصفح الشخصي للمستخدم من غير سؤاله، والمشغّل بيتأكد إن المنفذ رقم صحيح بين 1 و65535 قبل أي فتح، ولو مش صالح مفيش متصفح بيتفتح وبتظهر رسالة بالسبب. ولو Edge أو Chrome مش موجود بيسأل الأول ويكتب العنوان في launcher.log."
 }
