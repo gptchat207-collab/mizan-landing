@@ -1,9 +1,9 @@
 {
-  "version": "2.5.17",
-  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.17.zip",
-  "sha256": "8d09042f8e9ebd6a41ab6257c651b35190df803541307abde96d0670316ce0ea",
-  "size": 1276163,
+  "version": "2.5.18",
+  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.18.zip",
+  "sha256": "dacc26cfc03fa83e080fd41216295f7dfbaa81fd9dce7ce995ff721d5221c2e2",
+  "size": 1276880,
   "minNode": "20.17.0",
-  "installer": "Mizan-Windows-2.5.17.zip",
-  "notes": "إصلاح فتح البرنامج بعد قفل نافذته: المشغّل يسأل الخادم الشغّال بدل اعتبار المنفذ المشغول خطأ، وقفل النافذة يغلق الخادم إن لم يكن يخدم الشبكة، وإن كانت الشبكة مفعّلة يبقى شغالًا ويوضح كيف يُقفل. ولا تبقى عملية node بعد فشل إقلاع."
+  "installer": "Mizan-Windows-2.5.18.zip",
+  "notes": "إصلاح سقوط المشغّل RUN.vbs قبل فتح النافذة (Type mismatch)، وإصلاح بقاء الخادم وإعادة الفتح: المشغّل بيسلّم رسالته في ملف منفصل، وملف النتيجة بقى سطرين، وكل قيمة بتتقرا كنص وبتتأكد إنها رقم قبل التحويل. ونفس الإصلاح في STOP.vbs، ولو مفيش منفذ صالح RUN.vbs يقول السبب بدل ما يفتح رابط غلط."
 }
