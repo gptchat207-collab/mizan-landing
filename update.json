@@ -1,9 +1,9 @@
 {
-  "version": "2.5.44",
-  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.44.zip",
-  "sha256": "26024a281b20c3942c7a414199f4b99b248a2355fbec05a8dec07d3e98d1fe26",
-  "size": 1555608,
+  "version": "2.5.45",
+  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.45.zip",
+  "sha256": "db9d9b1df6fae7a886d68b71e2cd55db3d3cf3b6ca0fcdd9febcc9654eaf7d74",
+  "size": 1555672,
   "minNode": "20.17.0",
-  "installer": "Mizan-Windows-2.5.44.zip",
-  "notes": "تظليل تبويب الإعدادات صار يتبع الشاشة المعروضة فعلاً في العشرة كلها، فلا يبقى على قسم آخر.\nإظهار كارت الملف الشخصي داخل تبويبات الإعدادات كلها.\nطلب بيان التحديث بكسر كاش وترويسة no-cache، فلا تُخدَم نسخة قديمة بعد النشر.\nإصلاح البحث في كل التبويبات، كما نُشر في 2.5.41."
+  "installer": "Mizan-Windows-2.5.45.zip",
+  "notes": "صفحة «عن البرنامج» بلا خلفية خاصة: ترث خلفية الشاشة نفسها في الثلاث ثيمات، بلون «الوصول والشبكة» نفسه."
 }
