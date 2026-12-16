@@ -1,9 +1,9 @@
 {
-  "version": "2.5.45",
-  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.45.zip",
-  "sha256": "db9d9b1df6fae7a886d68b71e2cd55db3d3cf3b6ca0fcdd9febcc9654eaf7d74",
-  "size": 1555672,
+  "version": "2.5.46",
+  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.46.zip",
+  "sha256": "7f846d5b14009cf7f97e92364ed92863755f5936a7907dc9b67af9d1acb16c31",
+  "size": 1559397,
   "minNode": "20.17.0",
-  "installer": "Mizan-Windows-2.5.45.zip",
-  "notes": "صفحة «عن البرنامج» بلا خلفية خاصة: ترث خلفية الشاشة نفسها في الثلاث ثيمات، بلون «الوصول والشبكة» نفسه."
+  "installer": "Mizan-Windows-2.5.46.zip",
+  "notes": "صفحة التحديثات أُعيد بناؤها: بطاقة حالة، وأزرار، وشريط تقدم أثناء التنزيل، وسجل قابل للطي.\nالبرنامج يعرض مرحلة التنزيل ونسبة التقدم، ويحفظ آخر تحديث ناجح فيظهر «تم التحديث إلى …» بعد إعادة التشغيل."
 }
