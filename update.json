@@ -1,9 +1,9 @@
 {
-  "version": "2.5.42",
-  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.42.zip",
-  "sha256": "949dfbae03cf16f5dc900fcb4681c70876211c604ccf6fcd54d25ced84547905",
-  "size": 1554992,
+  "version": "2.5.43",
+  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.43.zip",
+  "sha256": "b3775f5784b81863ae3b27855a7b83ccd6c4756720097b48439c773fa968226a",
+  "size": 1555293,
   "minNode": "20.17.0",
-  "installer": "Mizan-Windows-2.5.42.zip",
-  "notes": "إظهار كارت الملف الشخصي داخل تبويبات الإعدادات كلها (حذف قاعدة الإخفاء).\nإصلاح البحث في كل التبويبات، كما نُشر في 2.5.41."
+  "installer": "Mizan-Windows-2.5.43.zip",
+  "notes": "طلب بيان التحديث صار بكسر كاش (?t=) وبترويسة no-cache، فلا تُخدَم نسخة قديمة من البيان بعد النشر.\nإظهار كارت الملف الشخصي داخل تبويبات الإعدادات كلها (حذف قاعدة الإخفاء).\nإصلاح البحث في كل التبويبات، كما نُشر في 2.5.41."
 }
