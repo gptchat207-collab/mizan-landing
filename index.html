@@ -88,6 +88,7 @@ p{margin:0}
 .btn-ghost{background:var(--white);border-color:var(--line-2);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--ink);}
 .btn-sm{padding:9px 16px;font-size:14px}
+.btn-lg{padding:15px 26px;font-size:16.5px;font-weight:700}
 .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7}
 
 /* ---------- hero ---------- */
@@ -104,7 +105,13 @@ p{margin:0}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero .lede{color:var(--muted);font-size:18px;margin-top:18px;max-width:46ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.hero-sec{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.hero-sec .lbl{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px}
+.hero-sec .lbl svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9}
+.hero-sec ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 20px}
+.hero-sec li{display:flex;gap:8px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.hero-sec li svg{width:15px;height:15px;flex:0 0 15px;stroke:var(--accent);fill:none;stroke-width:2.4;margin-top:5px}
+.hero-plat{margin-top:12px;font-size:13px;color:var(--muted)}
 .hero-dl{margin-top:18px;font-size:15px}
 .hero-dl a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;border-bottom:1px solid rgba(15,95,87,.28);padding-bottom:2px}
 .hero-dl a:hover{border-color:var(--accent)}
@@ -334,7 +341,8 @@ p{margin:0}
   .fslide-body p{font-size:15px}
   .slider-ctrl{margin-top:16px}
   .slider-count{position:static;margin-inline-start:6px}
-  .hero-facts{gap:8px 16px}
+  .hero-sec ul{grid-template-columns:1fr;gap:7px}
+  .hero-sec li{font-size:13.5px}
   .trial{padding:30px 22px}
   .contact-card{padding:24px}
   .chap img{width:72px;height:41px}
@@ -378,27 +386,34 @@ p{margin:0}
           <h1>ملفات المكتب كلها في نظام واحد، <em>ولا ورقة خارج الملف</em>.</h1>
           <p class="lede">ميزان يجمع ملفات القضايا والموكلين والجلسات والأتعاب والمهام في برنامج واحد على جهاز المكتب. تفتحه في الصباح لتجد يومك أمامك، وتغلقه وأنت تعرف موقف كل ملف.</p>
           <div class="hero-actions">
-            <a class="btn btn-accent" href="https://wa.me/201016530040?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%B3%D8%B9%D8%B1+%D9%85%D9%8A%D8%B2%D8%A7%D9%86+%D9%84%D9%85%D9%83%D8%AA%D8%A8%D9%8A">
-              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
-              اطلب عرض سعر
+            <a class="btn btn-accent btn-lg" id="downloadBtn" href="Mizan-Windows-2.5.50.zip">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+              حمّل نسخة التجربة
             </a>
-            <a class="btn btn-ghost" href="#videos">
+            <a class="btn btn-ghost btn-lg" href="#videos">
               <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5Z"/></svg>
-              شاهد البرنامج يعمل
+              شاهد البرنامج
             </a>
           </div>
           <!-- زر التحميل مفعّل. النسخة الحالية 2.5.50 مؤقتة وبلا مفاتيح توقيع؛
                لما الحزمة الموقّعة تطلع، غيّر اللينك هنا وفي زر قسم التجربة بس. -->
           <p class="hero-dl">
-            <a id="downloadBtn" href="Mizan-Windows-2.5.50.zip">
-              <svg viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-              نزّل نسخة ويندوز — تجربة ١٤ يوم
+            <a href="https://wa.me/201016530040?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%B3%D8%B9%D8%B1+%D9%85%D9%8A%D8%B2%D8%A7%D9%86+%D9%84%D9%85%D9%83%D8%AA%D8%A8%D9%8A">
+              أو اطلب عرض سعر على واتساب
             </a>
           </p>
-          <div class="hero-facts">
-            <span><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> ويندوز ١٠ و ١١ · ٦٤ بت</span>
-            <span><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> واجهة عربية بالكامل</span>
-            <span><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> بيانات المكتب على جهازك</span>
+          <div class="hero-sec">
+            <div class="lbl">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>
+              أمان بيانات المكتب
+            </div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> قاعدة البيانات على جهاز المكتب نفسه، وليست على سيرفر خارجي.</li>
+              <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> بيانات المكتب ملكك، ولا تُشارك مع أي طرف آخر.</li>
+              <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> نسخة احتياطية بضغطة، وملفها في يدك.</li>
+              <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> شغل المكتب اليومي يعمل بدون إنترنت.</li>
+            </ul>
+            <div class="hero-plat">ويندوز ١٠ و ١١ · ٦٤ بت · واجهة عربية بالكامل</div>
           </div>
         </div>
         <div class="shot">
@@ -659,9 +674,9 @@ p{margin:0}
         <div>
           <h2>جرّب ميزان ١٤ يومًا على ملفات مكتبك.</h2>
           <p>ابدأ بملفين أو ثلاثة من ملفاتك الحقيقية. إن وجدت المكتب أوضح، أكمل. وإن لم يناسبك، فبياناتك تبقى معك.</p>
-          <a class="btn btn-accent" id="downloadBtnTrial" href="Mizan-Windows-2.5.50.zip" style="margin-top:24px">
+          <a class="btn btn-accent btn-lg" id="downloadBtnTrial" href="Mizan-Windows-2.5.50.zip" style="margin-top:24px">
             <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-            نزّل نسخة ويندوز
+            حمّل نسخة التجربة
           </a>
           <div><a class="trial-alt" href="https://wa.me/201016530040">أو اطلب التجربة على واتساب</a></div>
           <!-- نفس ملاحظة الهيرو: النسخة 2.5.50 مؤقتة، ويتغير اللينك هنا لما الحزمة الموقّعة تطلع. -->
@@ -843,8 +858,8 @@ p{margin:0}
       player.setAttribute('src',src);
       player.load();
       var r=player.getBoundingClientRect();
-      if(r.top<0||r.bottom>window.innerHeight){
-        player.scrollIntoView({block:'center',behavior:'smooth'});
+      if(r.bottom<0||r.top>window.innerHeight){
+        player.scrollIntoView({block:'nearest'});
       }
       var pr=player.play();
       if(pr&&pr.catch) pr.catch(function(){});
