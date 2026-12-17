@@ -145,7 +145,7 @@ p{margin:0}
 .prob p{color:var(--muted);font-size:15px;line-height:1.8}
 
 /* ---------- features ---------- */
-.slider{position:relative}
+.slider{position:relative;max-width:780px;margin:0 auto}
 .slides{display:grid}
 .fslide{
   grid-area:1/1;opacity:0;pointer-events:none;
@@ -159,7 +159,7 @@ p{margin:0}
 .fslide-body{padding:26px 30px 28px}
 .fslide-body h3{font-size:19px}
 .fslide-body p{color:var(--muted);font-size:16px;margin-top:8px;max-width:78ch}
-.slider-ctrl{display:flex;align-items:center;gap:14px;margin-top:20px}
+.slider-ctrl{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}
 .sbtn{
   width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);
   background:var(--white);display:grid;place-items:center;cursor:pointer;
@@ -173,7 +173,7 @@ p{margin:0}
   background:#d6cfc2;cursor:pointer;transition:width .2s,background .2s;
 }
 .sdot.is-on{background:var(--accent);width:26px}
-.slider-count{margin-inline-start:auto;font-size:13.5px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.slider-count{position:absolute;inset-inline-end:0;font-size:13.5px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
 
 /* ---------- video ---------- */
 .video-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start}
@@ -297,6 +297,12 @@ p{margin:0}
   .plan{padding:28px 22px}
   .plan ul{grid-template-columns:1fr}
   .hero{padding-top:44px}
+  .slider{max-width:100%}
+  .fslide-body{padding:20px 18px 22px}
+  .fslide-body h3{font-size:17px}
+  .fslide-body p{font-size:15px}
+  .slider-ctrl{margin-top:16px}
+  .slider-count{position:static;margin-inline-start:6px}
   .hero-facts{gap:8px 16px}
   .trial{padding:30px 22px}
   .contact-card{padding:24px}
@@ -415,7 +421,7 @@ p{margin:0}
   <!-- ================= FEATURES ================= -->
   <section class="section" id="features">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head center">
         <div class="kicker">المميزات</div>
         <h2>كل قسم من أقسام المكتب في شاشته.</h2>
         <p>الشاشات التالية من داخل البرنامج نفسه، وليست رسومات. كل قسم يعمل وحده، وكلها متصلة ببعضها: الموكل له ملفات، والملف له جلسات ومهام وأتعاب.</p>
