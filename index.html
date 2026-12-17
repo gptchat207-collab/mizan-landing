@@ -1,1793 +1,756 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>الميزان</title><meta name="robots" content="noindex, nofollow"><link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><style>
-/* Page styles. */
-:root {
-    --ds-terracotta: #c95f5b;
-    --ds-orange: #e36d42;
-    --ds-ochre: #d8b76a;
-    --ds-olive: #a8af6d;
-    --ds-seafoam: #7f9c7d;
-    --ds-mint: #c0e1dc;
-    --ds-blue: #5c76ad;
-    --ds-indigo: #706f9c;
-    --ds-purple: #987fa0;
-    --ds-salmon: #d99091;
-    --ds-pink: #fac7c2;
-    --ds-background-1: #ffffff;
-    --ds-background-2: #fdfcfb;
-    --ds-background-3: #dacbc0;
-    --ds-foreground-1: #4d3533;
-    --ds-foreground-2: rgb(77 53 51 / 0.7);
-    --ds-foreground-3: rgb(77 53 51 / 0.5);
-    --ds-foreground-4: rgb(77 53 51 / 0.2);
-    --ds-foreground-5: rgb(77 53 51 / 0.05);
-    --ds-border: var(--ds-foreground-4);
-    --ds-hairline: rgb(77 53 51 / 0.1);
-    --ds-muted: #f6f2ef;
-    --ds-primary: var(--ds-foreground-1);
-    --ds-on-primary: #fdfcfb;
-    --ds-success: #73a89a;
-    --ds-success-wash: rgb(115 168 154 / 0.1);
-    --ds-danger: #ed313e;
-    --ds-danger-wash: rgb(237 49 62 / 0.1);
-    --ds-radius: 12px;
-    --ds-radius-compact: 8px;
-    --ds-control: 44px;
-    --ds-control-compact: 32px;
-    --ds-fg1: var(--ds-foreground-1);
-    --ds-fg2: var(--ds-foreground-2);
-    --ds-fg3: var(--ds-foreground-3);
-    --ds-fg4: var(--ds-foreground-4);
-    --ds-fg5: var(--ds-foreground-5);
-    --ds-bg1: var(--ds-background-1);
-    --ds-bg2: var(--ds-background-2);
-    --ds-bg3: var(--ds-background-3);
-    --ds-white: var(--ds-background-1);
-    --ds-page: var(--ds-background-2);
-    --ds-raised: var(--ds-muted);
-    --ds-ink: var(--ds-foreground-1);
-    --ds-ink-2: var(--ds-foreground-2);
-    --ds-ink-3: var(--ds-foreground-3);
-    --ds-ink-4: var(--ds-foreground-4);
-    --ds-teal: var(--ds-success);
-    --ds-red: var(--ds-danger);
-    --ds-red-border: var(--ds-danger);
-    --ds-hover: var(--ds-foreground-5);
-    --ds-hover-strong: color-mix(in srgb, #4d3533 10%, transparent);
-    --ds-hover-red: color-mix(in srgb, #ed313e 5%, transparent);
-    --ds-scrim: rgb(77 53 51 / 0.4);
-    --ds-shadow-control: 0 1px 2px color-mix(in srgb, #251f21 5%, transparent);
-    --ds-ring: 0 0 0 1px rgb(77 53 51 / 0.05);
-    --ds-elevation-0: 0 1px 2px rgb(77 53 51 / 0.05);
-    --ds-elevation-1: 0 2px 5px rgb(77 53 51 / 0.075), 0 9px 10px rgb(77 53 51 / 0.064), 0 21px 13px rgb(77 53 51 / 0.038), 0 38px 16px rgb(77 53 51 / 0.011), 0 59px 16px rgb(77 53 51 / 0);
-    --ds-elevation-2: var(--ds-ring), 0 6px 12px rgb(77 53 51 / 0.1), 0 22px 23px rgb(77 53 51 / 0.085), 0 50px 31px rgb(77 53 51 / 0.05), 0 88px 37px rgb(77 53 51 / 0.015), 0 138px 38px rgb(77 53 51 / 0);
-    --ds-elevation-3: 0 11px 24px rgb(77 53 51 / 0.13), 0 44px 45px rgb(77 53 51 / 0.111), 0 99px 62px rgb(77 53 51 / 0.065), 0 176px 73px rgb(77 53 51 / 0.019), 0 275px 77px rgb(77 53 51 / 0);
-    --ds-lift: var(--ds-elevation-0);
-    --ds-shadow-modal: var(--ds-elevation-3);
-    --ds-font-display: "Cairo", Georgia, serif;
-    --ds-font-text: "Cairo", -apple-system, "Helvetica Neue", Arial, sans-serif;
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميزان — برنامج مكتب المحاماة</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="ميزان: برنامج ويندوز لإدارة مكتب المحاماة. القضايا والموكلين والجلسات والأتعاب والمهام في مكان واحد.">
+<style>
+@font-face{
+  font-family:"Cairo";
+  src:url("fonts/cairo-arabic.woff2") format("woff2");
+  font-weight:200 900;
+  font-style:normal;
+  font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;
 }
-.m-px{margin:1px}.box-border{box-sizing:border-box}.flex{display:flex}.inline-flex{display:inline-flex}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[var\(--ds-control\)\]{height:var(--ds-control)}.h-\[var\(--ds-control-compact\)\]{height:var(--ds-control-compact)}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[calc\(100\%-2px\)\]{width:calc(100% - 2px)}.flex-none{flex:none}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.items-center{align-items:center}.justify-center{justify-content:center}.gap-2{gap:.5rem}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-\[2px\]{border-radius:2px}.rounded-\[var\(--ds-radius\)\]{border-radius:var(--ds-radius)}.rounded-\[var\(--ds-radius-compact\)\]{border-radius:var(--ds-radius-compact)}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:var(--radius)}.border{border-width:1px}.border-0{border-width:0}.border-border{border-color:hsl(var(--border))}.border-destructive\/40{border-color:hsl(var(--destructive)/.4)}.border-ds-foreground1{border-color:var(--ds-foreground-1)}.border-transparent{border-color:transparent}.bg-card{background-color:hsl(var(--card))}.bg-destructive\/10{background-color:hsl(var(--destructive)/.1)}.bg-ds-background1{background-color:var(--ds-background-1)}.bg-ds-dangerWash{background-color:var(--ds-danger-wash)}.bg-ds-foreground1{background-color:var(--ds-foreground-1)}.bg-ds-successWash{background-color:var(--ds-success-wash)}.bg-foreground{background-color:hsl(var(--foreground))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-secondary{background-color:hsl(var(--secondary))}.bg-transparent{background-color:transparent}.p-0{padding:0}.p-2{padding:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.font-text{font-family:Cairo,-apple-system,Helvetica Neue,Arial,sans-serif}.text-sizeBody{font-size:.875rem}.text-sizeSm{font-size:.75rem}.text-sm{font-size:.8125rem}.text-sm,.text-xs{line-height:1.5}.text-xs{font-size:.75rem}.font-\[350\]{font-weight:350}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-none{line-height:1}.text-background{color:hsl(var(--background))}.text-card-foreground{color:hsl(var(--card-foreground))}.text-destructive{color:hsl(var(--destructive))}.text-ds-danger{color:var(--ds-danger)}.text-ds-foreground1{color:var(--ds-foreground-1)}.text-ds-ink{color:var(--ds-ink)}.text-ds-onPrimary{color:var(--ds-on-primary)}.text-ds-success{color:var(--ds-success)}.text-textPrimary{color:var(--text-primary)}.text-textSecondary{color:var(--text-secondary)}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.shadow-\[0_0_0_1px_var\(--ds-hairline\)\]{--tw-shadow:0 0 0 1px var(--ds-hairline);--tw-shadow-colored:0 0 0 1px var(--tw-shadow-color)}.shadow-\[0_0_0_1px_var\(--ds-hairline\)\],.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.transition-\[background-color\2c border-color\2c color\2c transform\]{transition-property:background-color,border-color,color,transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[background-color\2c color\2c transform\]{transition-property:background-color,color,transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}@keyframes enter{0%{opacity:var(--tw-enter-opacity,1);transform:translate3d(var(--tw-enter-translate-x,0),var(--tw-enter-translate-y,0),0) scale3d(var(--tw-enter-scale,1),var(--tw-enter-scale,1),var(--tw-enter-scale,1)) rotate(var(--tw-enter-rotate,0))}}@keyframes exit{to{opacity:var(--tw-exit-opacity,1);transform:translate3d(var(--tw-exit-translate-x,0),var(--tw-exit-translate-y,0),0) scale3d(var(--tw-exit-scale,1),var(--tw-exit-scale,1),var(--tw-exit-scale,1)) rotate(var(--tw-exit-rotate,0))}}.running{animation-play-state:running}.\[text-decoration-skip-ink\:none\]{-webkit-text-decoration-skip-ink:none;text-decoration-skip-ink:none}.\[text-decoration-thickness\:from-font\]{text-decoration-thickness:from-font}.\[text-underline-position\:from-font\]{text-underline-position:from-font}.\[transition-duration\:120ms\]{transition-duration:.12s}.hover\:bg-destructive\/20:hover{background-color:hsl(var(--destructive)/.2)}.hover\:bg-destructive\/5:hover{background-color:hsl(var(--destructive)/.05)}.hover\:bg-ds-hover:hover{background-color:var(--ds-hover)}.hover\:bg-foreground\/90:hover{background-color:hsl(var(--foreground)/.9)}.hover\:bg-muted:hover{background-color:hsl(var(--muted))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28/var(--tw-bg-opacity,1))}.hover\:bg-secondary\/80:hover{background-color:hsl(var(--secondary)/.8)}.hover\:text-textPrimary:hover{color:var(--text-primary)}.hover\:underline:hover{text-decoration-line:underline}.hover\:opacity-70:hover{opacity:.7}.focus-visible\:outline-none:focus-visible{outline:2px solid transparent;outline-offset:2px}.focus-visible\:ring-2:focus-visible{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus-visible\:ring-ds-foreground4:focus-visible{--tw-ring-color:var(--ds-foreground-4)}.focus-visible\:ring-ds-ink4:focus-visible{--tw-ring-color:var(--ds-ink-4)}.focus-visible\:ring-ring\/40:focus-visible{--tw-ring-color:hsl(var(--ring)/0.4)}.focus-visible\:ring-offset-2:focus-visible{--tw-ring-offset-width:2px}.active\:bg-ds-hoverStrong:active{background-color:var(--ds-hover-strong)}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:cursor-default:disabled{cursor:default}.disabled\:border-transparent:disabled{border-color:transparent}.disabled\:bg-ds-background2:disabled{background-color:var(--ds-background-2)}.disabled\:bg-ds-muted:disabled{background-color:var(--ds-muted)}.disabled\:bg-transparent:disabled{background-color:transparent}.disabled\:font-medium:disabled{font-weight:500}.disabled\:text-ds-foreground4:disabled{color:var(--ds-foreground-4)}.disabled\:text-ds-ink4:disabled{color:var(--ds-ink-4)}.disabled\:opacity-50:disabled{opacity:.5}.disabled\:shadow-\[0_0_0_1px_var\(--ds-hairline\)\]:disabled{--tw-shadow:0 0 0 1px var(--ds-hairline);--tw-shadow-colored:0 0 0 1px var(--tw-shadow-color)}.disabled\:shadow-\[0_0_0_1px_var\(--ds-hairline\)\]:disabled,.disabled\:shadow-none:disabled{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.disabled\:shadow-none:disabled{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.\[\&_svg\]\:pointer-events-none svg{pointer-events:none}.\[\&_svg\]\:size-4 svg{width:1rem;height:1rem}.\[\&_svg\]\:h-4 svg{height:1rem}.\[\&_svg\]\:w-4 svg{width:1rem}.\[\&_svg\]\:shrink-0 svg{flex-shrink:0}:is(p,span,li,label)>.\[\:is\(p\2c span\2c li\2c label\)\>\&\]\:text-inherit{color:inherit}:is(p,span,li,label)>.\[\:is\(p\2c span\2c li\2c label\)\>\&\]\:\[font\:inherit\]{font:inherit}@media (prefers-reduced-motion:no-preference){[data-app-motion] .\[\[data-app-motion\]_\&\]\:motion-safe\:enabled\:active\:scale-\[0\.94\]:active:enabled{--tw-scale-x:0.94;--tw-scale-y:0.94;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}[data-app-motion] .\[\[data-app-motion\]_\&\]\:motion-safe\:enabled\:active\:scale-\[0\.98\]:active:enabled{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}}
-/* Files component library. Consumes the --ds-* tokens and brand @font-face
-   rules from shared/ui/index.css. */
-:root {
-    /* The brand faces carry Latin only; Hebrew, Arabic, Devanagari, Tamil and emoji take the platform's own face for the script, and Noto where the platform has none. */
-    --file-font-scripts: "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Naskh Arabic", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Color Emoji";
-    --file-font-text: var(--ds-font-text), var(--file-font-scripts);
-    --file-font-display: var(--ds-font-display), var(--file-font-scripts);
-    --file-shadow: 0 1px 2px rgb(37 31 33 / 6%), 0 6px 18px rgb(37 31 33 / 5%);
-    --file-pad-x: 24px;
-    /* One column width for every label-and-value grid: comparison tables and Facts. */
-    --file-col: 200px;
-    /* A comparison column needs room for a photo; a narrower table stretches to fill instead. */
-    --file-product-col: 300px;
-    /* Two steps of the text scale: body, and the smaller size for captions and secondary lines. */
-    --file-text: 14px;
-    --file-small: 12px;
-    /* How long a stateful button takes to roll to its next state; ROLL_MS in controls.tsx matches it. */
-    --file-button-roll: 320ms;
-    /* Running low is the one warning the design tokens have no colour for. */
-    --file-low-stock: #d59b53;
-    --file-photo-max-height: 600px;
-    --file-strip-height: min(320px, 48vw);
-    /* Scales every negative letter spacing in the kit; Arabic-script pages set it to zero, because spacing pulls joined letters apart. */
-    --file-tracking: 1;
-    /* The label column every label-and-value grid shares: Facts and stacked comparison cells. */
-    --file-label-col: min(var(--file-col), 38%);
+@font-face{
+  font-family:"Cairo";
+  src:url("fonts/cairo-latin.woff2") format("woff2");
+  font-weight:200 900;
+  font-style:normal;
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+2000-206F,U+20AC;
 }
 
-.file-ground {
-    box-sizing: border-box;
-    min-height: 100%;
-    padding: 24px 16px;
-    background: var(--ds-raised);
-    color: var(--ds-ink);
-    font-family: var(--file-font-text);
-    font-size: var(--file-text);
-    font-weight: 350;
-    line-height: 24px;
-    letter-spacing: calc(-0.01em * var(--file-tracking));
-    -webkit-font-smoothing: antialiased;
+:root{
+  --paper:#fbf9f5;
+  --paper-2:#f4f0e8;
+  --white:#ffffff;
+  --ink:#17222f;
+  --ink-2:#2b3a49;
+  --muted:#5b6874;
+  --line:#e4ded3;
+  --line-2:#d6cfc2;
+  --accent:#0f5f57;
+  --accent-2:#0b4a44;
+  --accent-soft:#e9f1ef;
+  --radius:14px;
+  --shadow:0 22px 50px -30px rgba(23,34,47,.45);
+  --font:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
 }
 
-.file-card {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 24px var(--file-pad-x);
-    background: var(--ds-page);
-    color: var(--ds-ink);
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    font-family: var(--file-font-text);
-    font-size: var(--file-text);
-    font-weight: 350;
-    line-height: 24px;
-    letter-spacing: calc(-0.01em * var(--file-tracking));
-    /* A long URL, address or code breaks before it pushes past its box; ordinary words still wrap whole. */
-    overflow-wrap: break-word;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:17px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
 }
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700;letter-spacing:-.005em}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
 
-.file-card[data-width="phone"] { max-width: 390px; }
-.file-ground .file-card { border-radius: 24px; box-shadow: var(--file-shadow); }
-.file-card > * { min-width: 0; }
-/* Zero specificity beyond the element, so any class an author or the kit gives a link sets its colour. */
-:where(.file-card) a { color: var(--ds-ink); }
-.file-card :focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 2px; }
-
-.file-strong { font-weight: 600; }
-.file-secondary { color: var(--ds-ink-2); }
-.file-known { color: var(--ds-teal); font-weight: 600; }
-.file-unavailable { color: var(--ds-ink-4); text-decoration: line-through; }
-.file-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-
-/* Live arrival: a node that arrives while the page is open fades up into place. Nodes that arrive together start one after another; the kit sets each delay, and it glides the content a change pushes aside (liveStore.ts). */
-[data-live-enter] { animation: file-live-enter 360ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--file-live-enter-delay, 0ms) both; }
-@keyframes file-live-enter {
-    from { opacity: 0; transform: translateY(10px); }
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,249,245,.9);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line);
 }
-@media (prefers-reduced-motion: reduce) {
-    [data-live-enter] { animation: none; }
+.head-in{display:flex;align-items:center;gap:26px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}
+.brand svg{width:26px;height:26px;stroke:var(--accent)}
+.nav{display:flex;gap:22px;margin-inline-start:14px;font-size:15px;color:var(--muted)}
+.nav a{padding:6px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.nav a:hover{color:var(--ink);border-color:var(--line-2)}
+.head-cta{margin-inline-start:auto;display:flex;align-items:center;gap:12px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border-radius:10px;padding:12px 20px;font-family:inherit;font-size:15px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:transform .12s,background .15s,color .15s,border-color .15s;
+  white-space:nowrap;
 }
-/* Live focus: the agent points at a node and the kit draws a mark on it (liveMark.ts): a brush stroke under each line of text, or one loop around a larger item. The marks are in an overlay and are made from the target's measured box, so no layout moves. They multiply onto the page, so a mark tints a photo and does not cover it. A mark starts hidden, draws while it is shown, and fades when it leaves; a stroke wipes in reading order. Reduced motion shows and removes a mark with no draw and no fade. */
-[data-live-marks] { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
-[data-live-drawn] { position: absolute; overflow: visible; pointer-events: none; mix-blend-mode: multiply; opacity: 0; }
-[data-live-drawn][data-phase="shown"] { opacity: 1; }
-[data-live-drawn][data-phase="leaving"] { transition: opacity var(--file-live-mark-fade) ease; }
-[data-live-drawn="stroke"] { fill: var(--ds-background-3); clip-path: inset(0 100% 0 0); }
-[data-live-drawn="stroke"][data-rtl] { clip-path: inset(0 0 0 100%); }
-[data-live-drawn="stroke"][data-phase] { clip-path: inset(0 0% 0 0%); }
-[data-live-drawn="stroke"][data-phase="shown"] { transition: clip-path var(--file-live-mark-ms) cubic-bezier(0.33, 1, 0.68, 1) var(--file-live-mark-wait); }
-[data-live-drawn="loop"] path { fill: none; stroke: var(--ds-background-3); stroke-width: 6px; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
-[data-live-drawn="loop"][data-phase] path { stroke-dashoffset: 0; }
-[data-live-drawn="loop"][data-phase="shown"] path { transition: stroke-dashoffset var(--file-live-mark-ms) cubic-bezier(0.4, 0, 0.2, 1); }
-@media (prefers-reduced-motion: reduce) {
-    [data-live-drawn][data-phase], [data-live-drawn][data-phase] path { transition: none; }
-}
-
-/* Header */
-.file-header { display: flex; flex-direction: column; gap: 24px; }
-.file-title {
-    margin: 0;
-    font-family: var(--file-font-display);
-    font-weight: 400;
-    font-size: 28px;
-    line-height: 1.1;
-    letter-spacing: calc(-0.025em * var(--file-tracking));
-    text-wrap: balance;
-}
-.file-fact { margin: 0; color: var(--ds-ink-2); font-weight: 400; }
-.file-fact.is-known { color: var(--ds-teal); font-weight: 600; }
-.file-intro { margin: 12px 0 0; line-height: 24px; text-wrap: pretty; }
-
-/* Group */
-.file-group { display: flex; flex-direction: column; gap: 24px; }
-.file-group-label { margin: 0; font: inherit; color: var(--ds-ink-2); }
-.file-group-head { display: flex; flex-direction: column; gap: 4px; margin: 0; }
-.file-group-heading {
-    margin: 0;
-    font-family: var(--file-font-display);
-    font-weight: 400;
-    font-size: 21px;
-    line-height: 1.1;
-    letter-spacing: calc(-0.025em * var(--file-tracking));
-}
-
-/* Rows */
-.file-rows { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.file-rows.is-numbered { counter-reset: file-row; }
-.file-rows.is-numbered .file-row { counter-increment: file-row; }
-.file-row-slot.is-counted::before { content: counter(file-row); }
-.file-row { display: flex; align-items: flex-start; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ds-hairline); }
-.file-row:last-child { border-bottom: 0; }
-.file-row-slot { position: relative; flex: none; width: 40px; height: 40px; border-radius: 3px; background: var(--ds-raised); overflow: hidden; }
-.file-list { --file-list-motion: 320ms cubic-bezier(0.32, 0.72, 0, 1); --file-list-open-max: min(480px, 70vh); display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; line-height: 22px; }
-.file-list-row { position: relative; transition: transform var(--file-list-motion), margin var(--file-list-motion); }
-.file-list-row + .file-list-row::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--ds-hairline); pointer-events: none; transition: opacity var(--file-list-motion); }
-.file-list-row[data-quiet-line]::before { opacity: 0; }
-.file-list-row[data-above] { transform: translateY(-16px); }
-.file-list-row[data-lifted] { margin-bottom: 16px; }
-.file-list-pillow { position: absolute; inset: -4px -16px 0; border-radius: 16px; background: var(--ds-white); box-shadow: var(--file-shadow); opacity: 0; transform: scale(0.97); pointer-events: none; transition: opacity var(--file-list-motion), transform var(--file-list-motion); }
-[data-lifted] > .file-list-pillow { opacity: 1; transform: none; pointer-events: auto; }
-.file-list-card, .file-list-editor { position: relative; }
-.file-list-stack { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
-.file-list-stack > * { grid-area: 1 / 1; min-width: 0; }
-.file-list-summary { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
-[data-lifted] .file-list-summary { pointer-events: none; }
-.file-list-hit, .file-list-add, .file-list-more, .file-list-menu-item { -webkit-tap-highlight-color: transparent; }
-.file-list-hit { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.file-list-hit:focus-visible { outline: 2px solid var(--ds-ink-4); outline-offset: 2px; border-radius: 8px; }
-.file-list-text { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; pointer-events: none; }
-.file-list-summary[data-card] .file-list-text { min-height: 44px; }
-.file-list-title { font-weight: 600; color: var(--ds-ink); overflow-wrap: anywhere; }
-.file-list-sub { color: var(--ds-ink-2); overflow-wrap: anywhere; }
-.file-list-sub[data-note] { color: var(--ds-ink); }
-.file-list-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.file-list-thumb { flex: none; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: var(--ds-white); box-shadow: inset 0 0 0 1px var(--ds-hairline); pointer-events: none; }
-.file-list-fades, .file-list-shows { transition: opacity var(--file-list-motion); }
-[data-lifted] .file-list-fades, .file-list-shows { opacity: 0; }
-[data-lifted] .file-list-held, .file-list-swap { visibility: hidden; }
-[data-lifted] .file-list-swap { visibility: visible; }
-[data-lifted] .file-list-shows { opacity: 1; }
-.file-list-reveal { display: grid; grid-template-rows: 0fr; pointer-events: none; transition: grid-template-rows var(--file-list-motion); }
-[data-lifted] .file-list-reveal { grid-template-rows: 1fr; pointer-events: auto; }
-.file-list-reveal-inner, .file-list-detail-inner { margin-inline: -16px; padding-inline: 16px; overflow: hidden; }
-.file-list-reveal-inner { min-height: 68px; }
-.file-list-details { display: flex; flex-direction: column; padding: 23px 0 16px; }
-.file-list-details[data-two-lines] { padding-top: 12px; }
-.file-list-head { display: flex; align-items: flex-start; gap: 8px; }
-.file-list-head > .file-list-title { flex: 1; min-width: 0; }
-.file-list-head > .file-list-shows:last-child { flex: none; margin: -5px 0; }
-.file-list-copy, .file-list-body { display: contents; }
-.file-list-group { display: flex; flex-direction: column; }
-.file-list-body > :is(.file-list-group, .file-list-action, .file-list-foot) { margin-top: 12px; }
-.file-list-head { order: 0; }
-.file-list-body > .file-list-group { order: 1; }
-.file-list-details > .file-list-photos { order: 2; }
-.file-list-body > .file-list-words { order: 3; }
-.file-list-body > :is(.file-list-action, .file-list-foot) { order: 4; }
-:is(.file-list-body > :not(.file-list-head), .file-list-details > .file-list-photos, .file-list-photo-arrows) { transition: opacity var(--file-list-motion); }
-.file-list-card:not([data-lifted]) :is(.file-list-body > :not(.file-list-head), .file-list-details > .file-list-photos, .file-list-photo-arrows) { opacity: 0; }
-.file-list-price { color: var(--ds-teal); font-weight: 600; }
-.file-list-price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
-.file-list-was { color: var(--ds-ink-3); }
-.file-list-rating { display: inline-flex; align-items: baseline; gap: 4px; color: var(--ds-ink-2); }
-.file-list-stars { position: relative; display: inline-flex; gap: 1px; align-self: center; color: var(--ds-ink-4); }
-.file-list-stars-on { position: absolute; inset: 0 auto 0 0; display: flex; gap: 1px; overflow: hidden; color: var(--ds-ink-2); }
-.file-list-stars svg { flex: none; }
-.file-list-photos { margin-top: 12px; }
-.file-list-strip { --file-pad-x: 16px; }
-.file-list-strip.file-product-gallery .file-photos { border-radius: 0; }
-.file-list-photo-stack { display: none; flex-direction: column; gap: 8px; }
-.file-list-photo-arrows { display: none; }
-.file-list-photo-arrows > .file-strip-arrow { pointer-events: auto; }
-.file-list-photo-arrows svg { transform: rotate(90deg); }
-.file-list-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--ds-raised); cursor: zoom-in; }
-.file-list-photo > img { display: block; width: 100%; height: auto; }
-.file-list-badge { position: absolute; top: 12px; inset-inline-start: 12px; max-width: calc(100% - 24px); padding: 2px 8px; border-radius: 4px; background: var(--ds-white); box-shadow: var(--ds-ring); color: var(--ds-ink); font-size: var(--file-small); font-weight: 500; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.file-list-action { display: flex; }
-.file-list-foot { display: flex; justify-content: flex-start; }
-.file-list-source { display: inline-flex; align-items: center; gap: 4px; color: var(--ds-ink-2); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-underline-offset: 2px; }
-.file-list-editor { display: flex; align-items: flex-start; gap: 8px; padding: 12px 0; transition: padding var(--file-list-motion); }
-.file-list-editor[data-lifted] { padding-bottom: 16px; }
-.file-list-fields { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; }
-.file-list-field { display: block; width: 100%; min-width: 0; height: 22px; margin: 0; padding: 0; border: 0; background: transparent; font: inherit; line-height: 22px; letter-spacing: inherit; resize: none; overflow: hidden; outline: none; transition: height var(--file-list-motion), opacity var(--file-list-motion); }
-.file-list .file-list-field:focus-visible { outline: none; }
-.file-list-field.file-list-title { font-weight: 600; }
-.file-list-field::placeholder { color: var(--ds-ink-3); font-weight: 350; }
-.file-list-lead { position: relative; display: grid; flex: none; place-items: center; width: 16px; height: 22px; color: var(--ds-ink-3); overflow: hidden; transition: width var(--file-list-motion), margin var(--file-list-motion), opacity var(--file-list-motion); }
-.file-list-lead[data-gone] { width: 0; margin-inline-end: -8px; opacity: 0; }
-.file-list-note { color: var(--ds-ink); }
-.file-list-editor > .file-list-fades-in { position: relative; flex: none; margin: -5px 0; opacity: 0; pointer-events: none; transition: opacity var(--file-list-motion); }
-.file-list-editor[data-lifted] > .file-list-fades-in { opacity: 1; pointer-events: auto; }
-.file-list-ghost { position: absolute; inset: 0 0 auto; display: flex; flex-direction: column; pointer-events: none; }
-.file-list-ghost > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-[data-lifted] > .file-list-fields > .file-list-ghost { visibility: hidden; }
-.file-list-field[data-hidden] { visibility: hidden; }
-.file-list-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--file-list-motion); }
-.file-list-detail[data-open] { grid-template-rows: 1fr; }
-.file-list-detail-inner { min-height: 0; }
-.file-list-menu-anchor { position: relative; display: inline-flex; }
-.file-list-more { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--ds-ink-2); cursor: pointer; }
-.file-list-more:hover, .file-list-more[aria-expanded="true"] { background: var(--ds-raised); color: var(--ds-ink); }
-.file-list-menu { position: absolute; z-index: 3; top: calc(100% + 4px); inset-inline-end: 0; display: flex; flex-direction: column; min-width: 160px; padding: 4px; border-radius: 12px; background: var(--ds-white); box-shadow: var(--ds-shadow-modal); }
-.file-list-menu-item { display: block; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ds-ink); font: inherit; text-align: start; text-decoration: none; cursor: pointer; }
-.file-list-menu-item:hover, .file-list-menu-item:focus-visible { background: var(--ds-raised); outline: none; }
-.file-list-menu-item[data-destructive] { color: var(--ds-red); }
-.file-list-add-row[data-hidden] .file-list-add { opacity: 0; transform: scale(0.9); }
-.file-list-add { transition: opacity var(--file-list-motion), transform var(--file-list-motion); transform-origin: left center; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 12px 0; border: 0; background: transparent; color: var(--ds-ink-3); font: inherit; text-align: start; cursor: pointer; }
-.file-list-add[data-returning] { animation: file-list-add-in var(--file-list-motion) both; }
-@keyframes file-list-add-in { from { opacity: 0; } }
-.file-list-add:hover { color: var(--ds-ink-2); }
-.file-list-add:disabled { cursor: default; color: var(--ds-ink-4); }
-.file-list[data-checks] :is(.file-list-card, .file-list-editor) { padding-inline-start: 32px; }
-.file-list-check { position: absolute; z-index: 1; inset-inline-start: 0; top: 13px; display: grid; place-items: center; box-sizing: border-box; width: 20px; height: 20px; padding: 0; border: 1.5px solid var(--ds-ink-3); border-radius: 999px; background: transparent; color: var(--ds-page); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.file-list-check::before { content: ''; position: absolute; inset: -12px; }
-.file-list-check-fill { position: absolute; inset: -1.5px; border-radius: 999px; background: var(--ds-teal); visibility: hidden; }
-.file-list-check > svg { position: relative; visibility: hidden; }
-.file-list-check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-/* Read-only for anyone but the owner, so a viewer's empty circle must not look tappable. */
-.file-list-check:disabled { border-color: var(--ds-ink-4); cursor: default; }
-.file-list-check[data-done] { border-color: var(--ds-teal); }
-.file-list-check[data-done] > .file-list-check-fill { visibility: visible; }
-.file-list-check[data-done] path { stroke-dashoffset: 0; transition: stroke-dashoffset 180ms cubic-bezier(0.33, 1, 0.68, 1); }
-.file-list-check[data-done] > svg { visibility: visible; }
-[data-done] .file-list-title, [data-done] .file-list-sub { color: var(--ds-ink-3); transition: color 120ms ease; }
-[data-done] .file-list-title { text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
-.file-list[data-checks] .file-list-add { position: relative; padding-inline-start: 32px; }
-.file-list[data-checks] .file-list-add > svg { position: absolute; inset-inline-start: 2px; top: 15px; }
-.file-list[data-checks] .file-list-lead, .file-list[data-checks] .file-list-lead[data-gone] { position: absolute; inset-inline-start: 0; top: 12px; width: 20px; margin: 0; opacity: 1; overflow: visible; }
-.file-list-lead > svg { transition: opacity var(--file-list-motion); }
-.file-list-lead-check { display: none; }
-.file-list[data-checks] .file-list-lead-check { position: absolute; inset: 1px 0; display: block; box-sizing: border-box; border: 1.5px solid var(--ds-ink-3); border-radius: 999px; opacity: 0; transition: opacity var(--file-list-motion); }
-.file-list[data-checks] .file-list-lead[data-gone] > svg { opacity: 0; }
-.file-list[data-checks] .file-list-lead[data-gone] > .file-list-lead-check { opacity: 1; }
-@media (min-width: 768px) {
-    .file-list-reveal-inner { max-height: var(--file-list-open-max); margin-top: -4px; padding-top: 4px; border-radius: 16px; }
-    [data-lifted] .file-list-reveal-inner { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
-    .file-list-strip { display: none; }
-    .file-list-photo-stack { display: flex; }
-    .file-list-details:has(.file-list-photo) > .file-list-photo-arrows { grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: 12px; z-index: 1; display: block; height: 0; pointer-events: none; }
-    .file-list-photo-arrows > .file-strip-arrow { position: absolute; left: 50%; translate: -50% 0; }
-    .file-list-photo-arrows > .file-strip-arrow:first-child { top: 12px; }
-    .file-list-photo-arrows > .file-strip-arrow:last-child { top: calc(var(--file-list-open-max) - 32px - 48px); }
-    .file-list-card[data-product] .file-list-held { transition: opacity var(--file-list-motion); }
-    .file-list-card[data-product][data-lifted] .file-list-held { visibility: visible; opacity: 0; }
-    .file-list-details:has(.file-list-photo) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; padding-top: 12px; }
-    .file-list-details:has(.file-list-photo) > .file-list-photos { grid-column: 1; grid-row: 1; position: sticky; top: 12px; margin: 0; }
-    .file-list-details:has(.file-list-photo) > .file-list-copy { display: block; grid-column: 2; grid-row: 1; align-self: stretch; }
-    .file-list-details:has(.file-list-photo) .file-list-body { position: sticky; top: 12px; display: flex; flex-direction: column; min-height: min(100%, calc(var(--file-list-open-max) - 32px)); }
-    .file-list-details:has(.file-list-photo) .file-list-body > .file-list-group:first-of-type { margin-top: 12px; }
-    .file-list-details:has(.file-list-photo) .file-list-foot { margin-top: auto; padding-top: 12px; }
-    .file-list-details:has(.file-list-photo) .file-list-swap { visibility: visible; opacity: 0; transition: opacity var(--file-list-motion); }
-    [data-lifted] .file-list-details:has(.file-list-photo) .file-list-swap { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .file-list, .file-list * { transition: none !important; } }
-.file-row-slot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* An image that arrives in a place a live node held for it fades in. On a page that is not live it shows at once. */
-[data-live-id] :is(.file-row-slot, .file-photo-card-photo) img { animation: file-image-arrive 240ms ease both; }
-@keyframes file-image-arrive { from { opacity: 0; } }
-/* The place a photo will take while it is on its way: a glyph of what the photo will show draws itself stroke by stroke, holds, is erased in the same direction, and draws again. A placeholder with no glyph shows a sheen that crosses the box instead. Both stop after about 20 s, the glyph fully drawn, so a photo that never comes leaves a still placeholder. A photo that has loaded replaces it; one still loading stays clear until then. The photo is positioned so that it draws over the placeholder where :has() is not supported. */
-@property --file-placeholder-draw { syntax: "<number>"; inherits: true; initial-value: 1; }
-.file-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ds-ink-3); }
-.file-placeholder:empty { background: linear-gradient(100deg, transparent 40%, color-mix(in srgb, var(--ds-white) 75%, transparent) 50%, transparent 60%) 100% 0 / 250% 100% no-repeat; animation: file-placeholder-sheen 1.6s ease-in-out 12; }
-@keyframes file-placeholder-sheen { to { background-position: 0 0; } }
-.file-placeholder-icon { width: 40px; height: 40px; opacity: 0.7; animation: file-placeholder-draw 2.6s linear 7.55 both; }
-.file-row-slot .file-placeholder-icon { width: 20px; height: 20px; }
-/* From 0 to 1 the glyph's one animated value draws, and from 1 to 2 it erases; each stroke takes its own share of both and eases on its own. The dash is longer than the stroke because Chrome measures a small circle short, and pathLength scales the dash by that measure. */
-.file-placeholder-icon > * {
-    --file-drawn: clamp(0, (var(--file-placeholder-draw) * var(--file-strokes) - var(--file-stroke)) / 0.88, 1);
-    --file-erased: clamp(0, ((var(--file-placeholder-draw) - 1) * var(--file-strokes) - var(--file-stroke)) / 0.88, 1);
-    stroke-dasharray: 1.2 2.6;
-    stroke-dashoffset: calc(1.224 - 1.224 * var(--file-drawn) * var(--file-drawn) * (3 - 2 * var(--file-drawn)) - 1.2 * var(--file-erased) * var(--file-erased) * (3 - 2 * var(--file-erased)));
-}
-@keyframes file-placeholder-draw { 0% { --file-placeholder-draw: 0; } 46%, 65% { --file-placeholder-draw: 1; } 92%, 100% { --file-placeholder-draw: 2; } }
-:is(.file-row-slot, .file-photo-card-photo):has(> img:not([data-instinct-loading])) > .file-placeholder { display: none; }
-:is(.file-row-slot, .file-photo-card-photo) > img { position: relative; }
-:is(.file-row-slot, .file-photo-card-photo) > img[data-instinct-loading] { opacity: 0; background: none; animation: none; }
-@media (prefers-reduced-motion: reduce) {
-    [data-live-id] :is(.file-row-slot, .file-photo-card-photo) img, .file-placeholder, .file-placeholder-icon { animation: none; }
-}
-.file-row-slot.is-number { width: 24px; height: auto; background: none; color: var(--ds-ink-2); }
-.file-photo-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(150px, 22%)), 1fr)); gap: 20px 12px; min-width: 0; }
-.file-photo-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.file-photo-card-photo { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 8px; background: var(--ds-raised); overflow: hidden; }
-.file-photo-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.file-photo-card-text { display: flex; flex-direction: column; min-width: 0; }
-.file-photo-card-open { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
-.file-photo-card-open:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 4px; border-radius: 8px; }
-.file-drawer { box-sizing: border-box; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; padding: 0 24px 24px; border: 0; background: var(--ds-white); color: var(--ds-ink); overflow: auto; overscroll-behavior: contain; font-family: var(--file-font-text); }
-.file-drawer:focus { outline: none; }
-/* A phone's sheet covers the screen, so any backdrop that shows past it takes the sheet's colour, and the sheet draws no shadow. */
-.file-drawer::backdrop { background: var(--ds-white); }
-.file-drawer :focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 2px; }
-.file-drawer-header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: flex-end; margin-inline: -24px; padding: 12px; background: var(--ds-white); }
-.file-drawer-photo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--ds-raised); }
-.file-drawer-title { display: flex; flex-direction: column; gap: 4px; margin: 20px 0; }
-.file-drawer-title > * { margin: 0; }
-.file-drawer-body { display: flex; flex-direction: column; gap: 28px; }
-.file-row-check { position: relative; flex: none; width: 20px; height: 20px; margin-top: 2px; border: 1.5px solid var(--ds-ink-3); border-radius: 5px; transition: background-color 200ms ease, border-color 200ms ease; }
-.file-row-check::after { content: ""; position: absolute; left: 5.5px; top: 1.5px; width: 5px; height: 10px; border: solid var(--ds-white); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-.file-row-check[aria-checked="true"] { background: var(--ds-ink); border-color: var(--ds-ink); }
-.file-row-check[aria-checked="true"]::after { transform: rotate(45deg) scale(1); }
-.file-photo-card-check { position: absolute; top: 8px; inset-inline-end: 8px; margin: 0; box-shadow: 0 0 0 2px var(--ds-white); }
-.file-row-slot.is-number::after, .file-step-n::after { content: "."; }
-/* The value holds the line end while it needs at most two fifths of the row; a longer one drops under the text instead of squeezing it a word per line. */
-.file-row-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 16px; flex: 1; min-width: 0; }
-.file-row-main { display: flex; flex-direction: column; flex: 1 1 60%; min-width: 0; }
-.file-row-detail { color: var(--ds-ink-2); }
-.file-row-value { flex: 0 1 auto; min-width: 0; font-weight: 600; }
-
-/* Facts */
-.file-facts { display: flex; flex-direction: column; margin: 0; }
-.file-facts > div { display: grid; grid-template-columns: var(--file-label-col) minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--ds-hairline); }
-.file-facts > div:last-child { border-bottom: 0; }
-.file-facts dt, .file-table.is-stacking td > .file-cell-label { padding-inline-end: 16px; }
-.file-facts dt { color: var(--ds-ink-2); }
-.file-facts dd { margin: 0; }
-
-/* Text */
-.file-text { display: flex; flex-direction: column; gap: 32px; }
-.file-heading { display: flex; flex-direction: column; }
-.file-p { margin: 0; line-height: 24px; text-wrap: pretty; }
-.file-bullets { margin: 0; padding: 0; padding-inline-start: 20px; list-style: disc; display: flex; flex-direction: column; gap: 8px; line-height: 24px; }
-.file-bullets li { display: list-item; padding-inline-start: 2px; }
-.file-bar { position: relative; padding-inline-start: 16px; }
-.file-bar::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 2px; border-radius: 1px; background: var(--ds-hairline); }
-.file-key { margin: 0; font-weight: 600; line-height: 24px; }
-.file-figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-/* A figure or lone photo shows the whole image, never past its source size, and no taller than a screenful on desktop. */
-.file-figure img { display: block; align-self: flex-start; width: auto; max-width: 100%; height: auto; max-height: var(--file-photo-max-height); border-radius: 4px; background: var(--ds-raised); }
-.file-figure[data-fit="cover"] img { width: 100%; max-height: none; aspect-ratio: 3 / 2; object-fit: cover; }
-.file-caption, .file-figure figcaption { margin: 0; color: var(--ds-ink-2); font-size: var(--file-small); line-height: 20px; text-wrap: pretty; }
-/* A caption right after a strip, chart or table sits 12px below it, like a figure's caption, instead of a full group gap away. */
-.file-photos + .file-caption, .file-strip + .file-caption { margin-top: 12px; }
-.file-card > :is(.file-photos, .file-strip) + .file-caption { margin-top: -36px; }
-.file-text > :is(.file-photos, .file-strip) + .file-caption { margin-top: -20px; }
-.file-group > :is(.file-photos, .file-strip) + .file-caption, .file-chart + .file-caption, .file-table-scroll + .file-caption { margin-top: -12px; }
-.file-rule { margin: 8px 0; border: 0; height: 1px; background: var(--ds-hairline); }
-.file-link { color: var(--ds-ink); overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ds-ink-4); }
-.file-link:hover { text-decoration-color: currentColor; }
-
-/* Callout */
-.file-callout { display: flex; flex-direction: column; gap: 4px; text-wrap: pretty; }
-.file-callout[data-tone="warning"] { padding: 16px; border-radius: 8px; background: var(--ds-raised); color: var(--ds-ink); }
-.file-callout[data-tone="warning"]::before { display: none; }
-.file-callout[data-tone="danger"] { color: var(--ds-red); }
-.file-callout[data-tone="danger"]::before { background: var(--ds-red); }
-
-/* Numbered list */
-.file-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
-.file-steps li { display: flex; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--ds-hairline); text-wrap: pretty; }
-.file-steps li:last-child { border-bottom: 0; }
-.file-steps li > span:last-child { min-width: 0; flex: 1; overflow-wrap: anywhere; }
-.file-step-n { flex: none; width: 24px; color: var(--ds-ink-2); }
-
-/* Table */
-/* A wide table scrolls out to the card's edges, but at rest it fills only the content column. */
-.file-table-scroll { position: relative; overflow-x: auto; margin-inline: calc(-1 * var(--file-pad-x)); padding-inline: var(--file-pad-x); scroll-padding-inline: var(--file-pad-x); }
-.file-table { table-layout: fixed; border-collapse: collapse; }
-.file-table th, .file-table td { padding-block: 12px; padding-inline: 0 16px; border-bottom: 1px solid var(--ds-hairline); text-align: start; vertical-align: top; font-weight: 350; overflow-wrap: anywhere; }
-.file-table tbody tr:last-child th, .file-table tbody tr:last-child td { border-bottom: 0; }
-.file-table :is(th, td):last-child { padding-inline-end: 0; }
-.file-table thead th { padding-top: 0; }
-/* Each part of a head is its own run, so an option number keeps its place beside a Latin name on a right-to-left page. */
-.file-table thead th > span { unicode-bidi: isolate; }
-.file-table thead th .file-secondary { margin-inline-start: 8px; }
-.file-table tbody th { color: var(--ds-ink-2); }
-.file-table td.is-best, .file-table td.file-product-price { font-weight: 600; }
-.file-table.is-options { width: max(100%, calc(var(--file-table-columns) * var(--file-col))); }
-.file-table.is-options .file-cell-label { display: none; }
-/* The scroller pads only its leading side, so a product comparison sheds that width to end on the text margin. */
-.file-table.is-products { width: max(100%, calc(var(--file-table-columns) * var(--file-product-col))); }
-.file-table.is-products thead th { padding-bottom: 20px; vertical-align: top; }
-.file-cell-label { display: block; color: var(--ds-ink-2); font-size: var(--file-small); line-height: 20px; font-weight: 350; }
-.file-product-head { display: flex; flex-direction: column; }
-.file-product-head-photo { position: relative; display: block; margin-bottom: 12px; }
-.file-product-head-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--ds-raised); }
-.file-product-head-photo > .file-product-empty { display: grid; aspect-ratio: 1; border-radius: 12px; background: var(--ds-raised); padding: 16px; }
-/* On a phone a comparison stacks one block per option or product, its cells labelled like Facts; `order` on each cell regroups them by column.
-   A viewport query, because a size container would collapse a table an author places in a shrink-to-fit row. */
-@media (max-width: 640px) {
-    .file-table.is-stacking { display: flex; flex-direction: column; width: 100%; }
-    .file-table.is-stacking :is(thead, tbody, tr) { display: contents; }
-    .file-table.is-stacking :is(.file-table-corner, tbody th) { display: none; }
-    .file-table.is-stacking thead th { display: block; padding-block: 32px 4px; border-bottom: 0; }
-    .file-table.is-stacking thead th:first-of-type, .file-table.is-stacking .file-table-corner + th { padding-top: 0; }
-    .file-table.is-stacking td { display: grid; grid-template-columns: var(--file-label-col) minmax(0, 1fr); padding-inline: 0; }
-    .file-table.is-stacking td > .file-cell-label { display: block; font-size: var(--file-text); line-height: 24px; }
-    /* A value with no letters of the page's script (₪720) resolves left to right in its <bdi>, so it aligns by the cell's direction, not its own. */
-    .file-table.is-stacking td > bdi { justify-self: start; }
-    .file-table.is-stacking td.file-product-price { display: block; }
-    .file-table.is-products thead th { padding-bottom: 12px; }
-    .file-table.is-products .file-product-head { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-content: start; column-gap: 16px; }
-    .file-table.is-products .file-product-head-photo { grid-row: span 3; margin-bottom: 0; }
-    .file-table.is-products thead .file-dots { margin-inline-start: 144px; }
-}
-
-/* Photos */
-.file-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; min-width: 0; }
-.file-photos img { display: block; width: 100%; min-width: 0; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: var(--ds-raised); }
-.file-photos[data-layout="strip"] { display: flex; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.file-photos[data-layout="strip"]::-webkit-scrollbar { display: none; }
-/* A strip of several photos shares one height so its edges line up; each photo keeps its ratio, and one wider than 85% of the strip is cropped. */
-.file-photos[data-layout="strip"]:not(.is-single) { height: var(--file-strip-height); }
-.file-photos[data-layout="strip"]:not(.is-single) > .file-photo-zoom img { width: auto; height: 100%; max-width: 100%; aspect-ratio: auto; }
-/* Each photo sits in the button that opens the viewer, so in a strip the button takes the slide and the photo fills it. */
-.file-photo-zoom { all: unset; box-sizing: border-box; display: block; min-width: 0; border-radius: 8px; cursor: zoom-in; }
-.file-photos[data-layout="strip"] > .file-photo-zoom { flex: 0 0 auto; max-width: 85%; scroll-snap-align: start; }
-.file-photos[data-layout="strip"]:not(.is-single) > .file-photo-zoom { height: 100%; overflow: hidden; }
-.file-photos.is-single > .file-photo-zoom { justify-self: stretch; width: auto; max-width: 100%; }
-/* A strip clips anything outside it, so a photo's focus ring sits inside the photo. */
-.file-photo-zoom:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: -2px; }
-[data-can-drag], [data-can-drag] .file-product-toggle, [data-can-drag] .file-product-zoom, [data-can-drag] .file-photo-zoom { cursor: grab; }
-[data-drag-scroll] { position: relative; }
-[data-drag-scroll][data-dragging] { scroll-snap-type: none; user-select: none; }
-[data-dragging], [data-dragging] .file-product-toggle, [data-dragging] .file-product-zoom, [data-dragging] .file-photo-zoom { cursor: grabbing; }
-.file-photos.is-single > .file-photo-zoom img { width: auto; max-width: 100%; max-height: var(--file-photo-max-height); aspect-ratio: auto; }
-
-/* A strip or carousel runs to the card's edges, so its scroll reads without a control. */
-.file-bleed { margin-inline: calc(-1 * var(--file-pad-x)); padding-inline: var(--file-pad-x); scroll-padding-inline: var(--file-pad-x); }
-/* A photo strip's frame carries its arrows. The frame takes the strip's bleed, so its box is the strip's visible area and the arrows sit 12px in from its edges; a host whose strip bleeds further moves them with --file-strip-arrows-inset. */
-.file-strip { position: relative; min-width: 0; }
-.file-strip[data-bleed] { margin-inline: calc(-1 * var(--file-pad-x)); }
-.file-strip > .file-bleed { margin-inline: 0; }
-.file-strip-arrows { position: absolute; inset: 50% var(--file-strip-arrows-inset, 12px) auto; z-index: 1; display: flex; justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
-.file-strip-arrow { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ds-page); color: var(--ds-ink); box-shadow: var(--ds-elevation-0); cursor: pointer; pointer-events: auto; transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 0s; animation: file-strip-arrow-in 160ms ease-out; }
-/* An arrow with nowhere to go fades and shrinks away, keeping its place so the other stays put. */
-.file-strip-arrow:disabled { opacity: 0; transform: scale(0.95); visibility: hidden; transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 0s 160ms; }
-@keyframes file-strip-arrow-in { from { opacity: 0; transform: scale(0.95); } }
-@media (prefers-reduced-motion: reduce) { .file-strip-arrow, .file-strip-arrow:disabled { transition: none; animation: none; } }
-.file-strip-arrow:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 2px; }
-
-.file-recommendations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 20px; align-items: start; }
-.file-recommendation { min-width: 0; padding: 20px; border: 1px solid var(--ds-hairline); border-radius: 18px; background: var(--ds-white); }
-.file-recommendation-header { margin-bottom: 20px; }
-.file-recommendation-meta { display: flex; align-items: center; gap: 8px; min-height: 24px; margin-bottom: 10px; }
-.file-recommendation-number { flex: none; margin-inline-end: 4px; color: var(--ds-ink-2); font-size: var(--file-small); font-weight: 500; }
-.file-recommendation-eyebrow { min-width: 0; margin: 0; color: var(--ds-ink-2); font-size: var(--file-small); line-height: 18px; overflow-wrap: anywhere; }
-.file-recommendation-badge { flex: none; margin-inline-start: auto; padding: 2px 7px; border: 1px solid var(--ds-hairline); border-radius: 4px; background: var(--ds-page); color: var(--ds-ink); font-size: var(--file-small); line-height: 18px; font-weight: 500; }
-.file-recommendation-title { margin: 0; font-family: var(--file-font-display); font-size: 24px; line-height: 1.15; font-weight: 400; letter-spacing: calc(-0.025em * var(--file-tracking)); overflow-wrap: anywhere; }
-.file-recommendation-photos { margin: 0 0 20px; }
-.file-recommendation-photos .file-photos:not(.is-single) img { aspect-ratio: 4 / 3; }
-.file-recommendation-photos > figcaption { margin-top: 12px; }
-.file-recommendation-content { display: flex; flex-direction: column; gap: 24px; }
-.file-recommendation-content > * { min-width: 0; }
-.file-recommendation-links { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--ds-hairline); }
-.file-recommendation-links a { display: inline-flex; align-items: center; min-height: 44px; }
-
-/* Charts: compact white panels inside the text column, type one step down from body */
-/* A table inside a chart bleeds to the chart's own edges, not the card's. */
-.file-chart { --file-pad-x: 16px; --file-range-label: clamp(104px, 30%, 200px); display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 8px; background: var(--ds-white); font-size: var(--file-small); line-height: 20px; }
-.file-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; color: var(--ds-ink-2); }
-.file-chart-head > span:first-child { flex: 1 1 60%; min-width: 0; text-wrap: pretty; }
-.file-chart-head > span + span { flex: 0 1 auto; min-width: 0; }
-/* A headline is the chart's reading, so it is body text in primary ink rather than a small label. */
-.file-chart-head.is-headline { color: var(--ds-ink); font-size: var(--file-text); line-height: 24px; }
-.file-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-/* A sideways drag on a line chart moves between its points; an up-and-down one still scrolls the page. */
-.file-line-plot { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.file-line-plot g:focus { outline: none; }
-/* Plots draw left to right in every language, so their axes and column labels keep that order on a right-to-left page. */
-/* Axis labels (in secondary ink) and a stacked bar's legend read at body size, not as the chart's small labels. */
-.file-chart-axis { display: flex; justify-content: space-between; gap: 12px; color: var(--ds-ink-2); font-size: var(--file-text); line-height: 24px; white-space: nowrap; direction: ltr; }
-.file-chart-axis > span, .file-bar-labels > span { unicode-bidi: plaintext; }
-.file-sparklines { display: flex; flex-direction: column; }
-.file-sparkline { display: grid; grid-template-columns: 1fr 110px 56px; gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--ds-hairline); }
-.file-sparkline:last-child { border-bottom: 0; }
-.file-sparkline svg { width: 110px; height: 32px; }
-.file-sparkline-delta { justify-self: end; font-weight: 600; }
-.file-sparkline.is-highlight .file-sparkline-name { font-weight: 600; }
-.file-sparkline.is-highlight .file-sparkline-delta { color: var(--ds-teal); font-weight: 600; }
-.file-ranges { display: flex; flex-direction: column; gap: 28px; }
-.file-range { display: grid; grid-template-columns: var(--file-range-label) minmax(0, 1fr); gap: 12px; align-items: center; }
-/* A label gets two lines before it gives way, so a phone shows a whole name where one line cut it off. */
-.file-range-label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 16px; }
-.file-range-track { position: relative; height: 20px; }
-.file-range-line { position: absolute; left: 0; right: 0; top: 9px; height: 1px; background: var(--ds-hairline); }
-.file-range-band { position: absolute; top: 7px; height: 6px; border-radius: 3px; background: var(--ds-page); }
-.file-range-now { position: absolute; top: 4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--file-series, var(--ds-ink-2)); }
-.file-range.is-highlight .file-range-now { background: var(--ds-teal); }
-.file-range-scale { display: grid; grid-template-columns: var(--file-range-label) minmax(0, 1fr); gap: 12px; }
-/* As tall and as round as a filled bar's row, so the two charts read as one family. */
-.file-stack-bar { display: flex; height: 36px; gap: 2px; border-radius: 6px; overflow: hidden; }
-.file-stack-parts { display: flex; flex-direction: column; color: var(--ds-ink); font-size: var(--file-text); line-height: 24px; }
-.file-stack-part { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--ds-hairline); }
-.file-stack-part:last-child { border-bottom: 0; }
-.file-stack-swatch { flex: none; width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--ds-hairline); }
-.file-stack-part span:nth-child(2) { flex: 1; }
-
-/* Controls */
-.file-button {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 32px;
-    padding: 0 16px;
-    border: 1px solid var(--ds-hairline);
-    border-radius: 4px;
-    background: var(--ds-white);
-    color: var(--ds-ink);
-    font: inherit;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: calc(-0.01em * var(--file-tracking));
-    white-space: nowrap;
-    text-decoration: none;
-    align-self: flex-start;
-    max-width: 100%;
-    box-shadow: var(--ds-shadow-control);
-    cursor: pointer;
-    transition: background-color 120ms, border-color 120ms, color 120ms;
-}
-.file-button.is-compact { padding: 0 16px; }
-/* A close button centres in whatever bar holds it, unlike a button in the flow, which starts its line. It stays a 32px square on a phone too, reaching a 44px target through an invisible margin. */
-.file-close { position: relative; flex: none; align-self: center; width: 32px; padding: 0; }
-.file-close::before { content: ""; position: absolute; inset: -6px; }
-/* An icon at a pill's end takes less side padding than text, so it sits about as far from the edge as from the top and bottom. The label must be an element beside the icon, since :first-child and :last-child skip text. */
-.file-button.is-pill { border-radius: 999px; --file-button-icon-pad: 10px; }
-.file-button.is-pill:has(> svg:first-child, > .file-button-slot > .file-button-face:last-child > svg:first-child) { padding-inline-start: var(--file-button-icon-pad); }
-.file-button.is-pill:has(> svg:last-child, > .file-button-slot > .file-button-face:last-child > svg:last-child) { padding-inline-end: var(--file-button-icon-pad); }
-/* A stateful button clips its own faces, so a push runs to the button's edge. The inset is the gap from a face to that edge: (32px height - 16px face) / 2. */
-.file-button[data-state] { overflow: hidden; --file-button-inset: 8px; }
-.file-button-slot { display: inline-grid; grid-template-columns: minmax(0, auto); min-width: 0; transition: width var(--file-button-roll) cubic-bezier(0.2, 0.8, 0.2, 1); }
-.file-button-face { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; width: max-content; max-width: 100%; justify-self: start; }
-/* A row too narrow for the longest full label, "Sent to Instinct" at 148px, swaps every state with a short label to it. */
-.file-button-label.is-short { display: none; }
-@container file-actions (width < 150px) { .file-button-face:has(> .is-short) > .file-button-label:not(.is-short) { display: none; } .file-button-label.is-short { display: inline; } }
-/* Both faces travel one face plus the inset on the same curve, so the next pushes the current out; the outgoing face also fades as it goes. */
-.file-button-face.is-leaving { animation: file-button-out var(--file-button-roll) cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
-.file-button-face.is-entering { animation: file-button-in var(--file-button-roll) cubic-bezier(0.2, 0.8, 0.2, 1); }
-@keyframes file-button-out { to { transform: translateY(calc(-100% - var(--file-button-inset))); opacity: 0; } }
-@keyframes file-button-in { from { transform: translateY(calc(100% + var(--file-button-inset))); } }
-.file-spin { animation: file-spin 900ms linear infinite; }
-@keyframes file-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .file-button-slot { transition: none; } .file-button-face.is-entering, .file-spin { animation: none; } .file-button-face.is-leaving { display: none; } }
-.file-button svg { flex: none; }
-/* A button never outgrows its container: the label gives way with an ellipsis and the icon keeps its size. */
-.file-button > span:not(.file-button-slot), .file-button-label { min-width: 0; overflow-x: clip; text-overflow: ellipsis; }
-.file-button[data-variant="primary"] { background: var(--ds-ink); border-color: var(--ds-ink); color: var(--ds-page); }
-.file-button[data-variant="ghost"] { background: transparent; border-color: transparent; box-shadow: none; }
-.file-button[aria-pressed="true"] { background: var(--ds-teal); border-color: var(--ds-teal); color: var(--ds-white); }
-.file-button:disabled:not([data-state]) { background: transparent; border-color: var(--ds-hairline); color: var(--ds-ink-4); box-shadow: none; cursor: default; }
-/* A stateful button keeps its colours while disabled; only its label and icon say it is working or done. */
-.file-button[data-state]:disabled { cursor: default; }
-.file-button.is-unavailable:disabled { text-decoration: line-through; }
-.file-control { display: flex; flex-direction: column; gap: 24px; }
-.file-control-head { display: flex; justify-content: space-between; gap: 16px; }
-.file-control-label { color: var(--ds-ink-2); }
-.file-choice-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.file-field {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    height: 40px;
-    padding: 0 16px;
-    border: 1px solid var(--ds-hairline);
-    border-radius: 4px;
-    background: var(--ds-white);
-    color: inherit;
-    font: inherit;
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: calc(-0.01em * var(--file-tracking));
-    outline: none;
-}
-.file-field:focus { border-color: var(--ds-teal); }
-/* A range input runs right to left on a right-to-left page, so its fill does too. */
-.file-slider:dir(rtl) { --file-slider-direction: to left; }
-/* The input is a 24px tap target; the 2px track is drawn inside it. */
-.file-slider { display: block; width: 100%; height: 24px; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; outline: none; accent-color: var(--ds-ink); }
-.file-slider::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: linear-gradient(var(--file-slider-direction, to right), var(--ds-ink) var(--file-slider-fill, 50%), var(--ds-hairline) var(--file-slider-fill, 50%)); }
-.file-slider::-moz-range-track { height: 2px; border-radius: 1px; background: linear-gradient(var(--file-slider-direction, to right), var(--ds-ink) var(--file-slider-fill, 50%), var(--ds-hairline) var(--file-slider-fill, 50%)); }
-.file-slider::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: -8px; border-radius: 50%; background: var(--ds-white); border: 1px solid var(--ds-hairline); box-shadow: var(--ds-shadow-control); cursor: pointer; }
-.file-slider::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--ds-white); border: 1px solid var(--ds-hairline); cursor: pointer; }
-
-/* Closing line */
-.file-closing { margin: 0; color: var(--ds-ink-2); }
-
-/* Wordmark */
-.file-wordmark { display: block; color: var(--ds-ink); }
-
-/* Shopping */
-.file-product { position: relative; display: flex; flex-direction: column; min-width: 0; }
-.file-product-toggle, .file-product-preview {
-    all: unset;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-}
-.file-product-preview { cursor: default; }
-/* Text marked as a link's label underlines while the link or button around it is hovered: a product's name, an option's title and its See details. */
-@media (hover: hover) { :is(a, button):hover .file-hover-underline { text-decoration: underline; text-underline-offset: 3px; } }
-.file-product.is-card { gap: 20px; }
-/* 48px clear each side: the group's 24px gap plus this margin, and the padding below. */
-.file-group > .file-product.is-card + .file-product.is-card { margin-top: 24px; padding-top: 48px; border-top: 1px solid var(--ds-hairline); }
-.file-product-media { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 8px; container-type: inline-size; }
-/* Only a strip of several photos needs one shared height; a lone photo takes the column width, because a fixed frame could only fit it by banding. */
-.file-product-media .file-photos:not(.is-single) { height: min(420px, 100cqw); }
-.file-product-media .file-photos img { width: auto; height: 100%; max-width: none; object-fit: contain; border-radius: 12px; }
-.file-product-media .file-photos.is-single img { width: 100%; height: auto; max-height: calc(100cqw * 4 / 3); object-fit: cover; }
-/* Each photo sits in the button that opens the viewer, so the button takes the frame and the photo fills it. */
-.file-product-zoom { all: unset; box-sizing: border-box; display: block; flex: none; border-radius: 12px; cursor: zoom-in; }
-.file-photos:not(.is-single) > .file-product-zoom { height: 100%; }
-.file-photos.is-single > .file-product-zoom { width: 100%; }
-/* A product photo is a snap point and follows its source ratio, which the frames above cap; the 4:3 of plain photos would crop or band it. */
-.file-photos > .file-product-zoom { scroll-snap-align: start; }
-.file-photos > .file-product-zoom img { aspect-ratio: auto; }
-.file-product-thumbs { display: none; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 1px; margin: -1px; }
-.file-product-thumbs::-webkit-scrollbar { display: none; }
-.file-product-thumb { all: unset; box-sizing: border-box; flex: 0 0 auto; display: block; width: 48px; height: 48px; border-radius: 12px; overflow: hidden; cursor: pointer; box-shadow: 0 0 0 1px var(--ds-hairline); }
-.file-product-thumb[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--ds-ink-3); }
-.file-product-thumbs img { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--ds-raised); }
-.file-product-photo { position: relative; display: block; width: 100%; container-type: inline-size; }
-.file-product-photo img, .file-product-photo .file-product-empty { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 12px; background: var(--ds-raised); }
-.file-product-photo img { display: block; height: auto; max-height: calc(100cqw * 4 / 3); aspect-ratio: auto; }
-/* The square is the crop: contain in a fixed frame bands every photo the merchant did not shoot square. */
-.file-product.is-tile .file-product-photo img { aspect-ratio: 1; object-fit: cover; }
-.file-product.is-tile .file-product-photo .file-product-empty { aspect-ratio: 1; }
-.file-product-empty { display: grid; place-items: center; color: var(--ds-ink-2); text-align: center; padding: 40px 16px 16px; box-sizing: border-box; }
-.file-tags { position: absolute; top: 8px; inset-inline: 8px; display: flex; gap: 4px; align-items: center; }
-.file-pill { box-sizing: border-box; min-width: 24px; height: 24px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; background: var(--ds-ink); color: var(--ds-white); font-size: var(--file-text); font-weight: 500; line-height: 1; letter-spacing: calc(-0.01em * var(--file-tracking)); }
-.file-pill.is-pick { background: var(--ds-ink); }
-.file-badge { box-sizing: border-box; height: 24px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 4px; background: var(--ds-white); color: var(--ds-ink); font-size: var(--file-text); font-weight: 500; line-height: 1; letter-spacing: calc(-0.01em * var(--file-tracking)); box-shadow: var(--ds-elevation-0); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* As in a row, a price wider than two fifths of the line drops under the name rather than squeezing it. */
-.file-product-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 8px; width: 100%; min-width: 0; }
-.file-product-name { flex: 1 1 60%; min-width: 0; font-weight: 600; text-wrap: pretty; }
-.file-product .file-product-name { overflow-wrap: break-word; }
-.file-product-toggle .file-product-note, .file-product-preview .file-product-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.file-product-price { flex: 0 1 auto; min-width: 0; font-weight: 600; color: var(--ds-teal); }
-.file-product-brand { color: var(--ds-ink-2); font-size: var(--file-small); line-height: 20px; }
-/* A tile keeps its brand line to one row so tiles in a row align; the dialog carries it in full. */
-.file-product.is-tile .file-product-brand { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.file-product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
-.file-product-carousel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.file-product-carousel::-webkit-scrollbar { display: none; }
-.file-product-carousel > .file-product { flex: none; width: clamp(200px, 29vw, 320px); scroll-snap-align: start; }
-
-/* Product details share one gallery in page content and the modal. */
-.file-product-detail { display: flex; flex-direction: column; gap: 24px; }
-.file-product-gallery { position: relative; min-width: 0; container-type: inline-size; }
-.file-product-gallery .file-photos { overscroll-behavior-x: contain; scroll-snap-type: none; border-radius: 12px; }
-.file-product-gallery .file-photos:not(.is-single) { height: min(360px, 100cqw); }
-.file-product-gallery .file-photos img { object-fit: contain; max-width: none; scroll-snap-align: none; border-radius: 12px; }
-.file-product-gallery .file-photos:not(.is-single) img { width: auto; height: 100%; }
-.file-product-gallery .file-photos.is-single img { width: 100%; max-height: calc(100cqw * 4 / 3); object-fit: cover; }
-.file-product-gallery > .file-product-empty { width: 100%; aspect-ratio: 1; background: var(--ds-raised); border-radius: 12px; }
-.file-product-info { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-.file-product-copy { display: flex; flex-direction: column; }
-.file-product-note { margin: 8px 0 0; text-wrap: pretty; }
-.file-product-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; container: file-actions / inline-size; }
-.file-product > .file-product-actions { margin-top: auto; padding-top: 14px; }
-.file-product.is-card > .file-product-actions { padding-top: 2px; }
-.file-product-actions .file-caption { margin: 0; font-size: var(--file-small); line-height: 18px; }
-.file-product-actions .file-caption button { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
-/* The citation always starts its own line under the note it credits. */
-.file-product-source { display: block; }
-/* A host reset may set svg to display block, which would drop the arrow onto its own line. */
-.file-product-source svg { display: inline-block; vertical-align: -0.125em; margin-inline-start: 3px; }
-/* Alone on its line, the link takes the 24px minimum tap height that a link inside a sentence is excused. */
-.file-product-source .file-link { display: inline-flex; align-items: center; min-block-size: 24px; }
-.file-product-detail .file-product-name { font-size: 22px; line-height: 1.25; }
-.file-product-modal { box-sizing: border-box; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; padding: 0 24px 24px; border: 0; background: var(--ds-white); color: var(--ds-ink); overflow: auto; overscroll-behavior: contain; font-family: var(--file-font-text); font-size: var(--file-text); font-weight: 350; line-height: 24px; letter-spacing: calc(-0.01em * var(--file-tracking)); }
-.file-product-modal:focus { outline: none; }
-.file-product-modal::backdrop { background: var(--ds-white); }
-.file-product-modal-header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: flex-end; margin-inline: -24px; padding: 12px; background: var(--ds-white); }
-.file-product-modal :focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 2px; }
-/* The runtime ends a dialog where the shell's visible area ends, which in Safari is above its see-through toolbar. A phone's full-screen sheet runs 160px past that, so its content scrolls under the toolbar, and its padding lets the end scroll back above it. Its top and bottom set its height: 100dvh is the frame's height, which on a short File would make the sheet shorter and center it. */
-@media (max-width: 767px) {
-    html[data-instinct-modal-viewport] :is(.file-drawer, .file-product-modal):modal { bottom: calc(var(--instinct-modal-bottom) - 160px) !important; height: auto; max-height: calc(var(--instinct-modal-height) + 160px) !important; padding-bottom: 184px; scroll-padding-bottom: 160px; }
-}
-/* A strip clips anything outside it, so a photo's focus ring sits inside the photo. */
-.file-product-zoom:focus-visible { outline-offset: -2px; }
-
-/* Variant pickers sit a step below the 32px purchase button, so buying stays the strongest control. */
-.file-variants { display: flex; flex-direction: column; gap: 14px; }
-.file-variant { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.file-variant-label { display: flex; gap: 6px; align-items: baseline; color: var(--ds-ink-2); }
-.file-variant-label b { font-weight: 400; color: var(--ds-ink); }
-.file-variant-label em { font-style: normal; color: var(--ds-ink-3); }
-.file-swatches { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; padding-block-start: 3px; padding-inline-start: 3px; }
-/* The ring sits outside the colour, so a pale swatch keeps its edge against the page. */
-.file-swatch, .file-dot { all: unset; position: relative; box-sizing: border-box; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ds-ink) 12%, transparent); }
-.file-swatch { width: 24px; height: 24px; cursor: pointer; }
-.file-swatch::after, .file-dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; box-shadow: 0 0 0 1px transparent; transition: box-shadow 120ms; }
-.file-swatch[aria-pressed="true"]::after { box-shadow: 0 0 0 1.25px var(--ds-ink); }
-.file-swatch.is-out::before { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1.5px; background: var(--ds-white); transform: translateX(-50%) rotate(45deg); box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--ds-ink) 25%, transparent); }
-.file-swatch:focus-visible, .file-dot:focus-visible { outline: none; }
-.file-swatch:focus-visible::after, .file-dot:focus-visible::after { box-shadow: 0 0 0 2px var(--ds-ink); }
-.file-sizes { display: flex; flex-wrap: wrap; gap: 6px; }
-.file-size { height: 28px; min-width: 36px; padding: 0 10px; font-size: var(--file-small); }
-.file-size[aria-pressed="true"] { background: var(--ds-ink); border-color: var(--ds-ink); color: var(--ds-page); }
-.file-stock { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ds-ink-2); font-size: var(--file-small); line-height: 20px; }
-.file-stock::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ds-ink-4); }
-.file-stock.is-in::before { background: var(--ds-teal); }
-.file-stock.is-low::before { background: var(--file-low-stock); }
-.file-stock.is-out { color: var(--ds-ink); }
-.file-stock.is-out::before { background: var(--ds-ink); }
-.file-price-was { margin-inline-start: 6px; color: var(--ds-ink-3); font-weight: 350; text-decoration: line-through; }
-/* Compact colour dots show the range on a tile, a comparison head or an image card, and switch the photo where they can. */
-.file-dots { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 20px; }
-.file-dot { width: 16px; height: 16px; }
-button.file-dot { cursor: pointer; }
-.file-dot.is-current::after { box-shadow: 0 0 0 1px var(--ds-ink); }
-.file-dots-more { margin-inline-start: 2px; color: var(--ds-ink-3); font-size: var(--file-small); line-height: 20px; }
-.file-dots-label { min-width: 0; margin-inline-start: 4px; overflow: hidden; color: var(--ds-ink-2); font-size: var(--file-small); line-height: 20px; white-space: nowrap; text-overflow: ellipsis; }
-.file-product.is-tile > .file-dots, .file-table.is-products thead .file-dots { margin-top: 8px; }
-
-/* Full-screen photo viewer. It owns every gesture, so a pinch zooms the photo and never the page behind it. */
-.file-viewer { box-sizing: border-box; position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; flex-direction: column; overflow: hidden; background: transparent; color: var(--ds-white); font-family: var(--file-font-text); font-size: var(--file-text); font-weight: 350; line-height: 24px; letter-spacing: calc(-0.01em * var(--file-tracking)); touch-action: none; overscroll-behavior: contain; }
-/* An author display value would beat the browser rule that hides a closed dialog. */
-.file-viewer[open] { display: flex; }
-.file-viewer:focus { outline: none; }
-/* The page stays faintly in view behind the photo, so the viewer reads as a layer over it. */
-.file-viewer::backdrop { background: color-mix(in srgb, var(--ds-ink) 80%, transparent); transition: background-color 200ms ease-out; }
-/* A zoomed photo has the screen to itself: the overlay turns opaque and the controls fade until a tap zooms back out. */
-.file-viewer[data-zoomed]::backdrop { background: var(--ds-ink); }
-.file-viewer-bar, .file-viewer-footer { transition: opacity 200ms ease-out; }
-.file-viewer[data-zoomed] :is(.file-viewer-bar, .file-viewer-footer) { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }
-.file-viewer-bar { display: flex; justify-content: flex-end; padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 8px; }
-.file-viewer-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px 16px; overflow: hidden; touch-action: none; }
-.file-viewer-stage img { display: block; max-width: 100%; max-height: 100%; border-radius: 12px; object-fit: contain; user-select: none; -webkit-user-drag: none; cursor: zoom-in; will-change: transform; animation: file-viewer-in 200ms ease-out; }
-/* The stage keeps its size, so the photo does not jump, but stops clipping, so a zoomed photo runs to the screen's edges where the faded controls were. */
-.file-viewer[data-zoomed] .file-viewer-stage { overflow: visible; }
-.file-viewer[data-zoomed] .file-viewer-stage img { cursor: zoom-out; }
-@keyframes file-viewer-in { from { opacity: 0.35; } }
-/* Stepping, the count and the caption sit together under the photo, in reach of a thumb, so nothing covers the photo itself. */
-.file-viewer-footer { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 20px calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: var(--file-text); line-height: 20px; }
-.file-viewer-steps { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
-.file-viewer-title { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: color-mix(in srgb, var(--ds-white) 72%, transparent); }
-.file-viewer-count { min-width: 64px; text-align: center; }
-/* The library's ghost button in the viewer's dark colours: a 32px rounded square, 44px on a phone. */
-.file-viewer .file-viewer-button { width: 32px; padding: 0; align-self: center; color: var(--ds-white); }
-@media (hover: hover) { .file-viewer .file-viewer-button:not(:disabled):hover { background: color-mix(in srgb, var(--ds-white) 12%, transparent); } }
-.file-viewer .file-viewer-button:disabled { border-color: transparent; background: transparent; color: color-mix(in srgb, var(--ds-white) 30%, transparent); }
-.file-viewer .file-viewer-button:focus-visible { outline: 2px solid var(--ds-white); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .file-viewer-stage img { animation: none; } .file-viewer::backdrop, .file-viewer-bar, .file-viewer-footer, .file-viewer[data-zoomed] :is(.file-viewer-bar, .file-viewer-footer) { transition: none; } }
-
-/* Dialog motion. A phone's sheet covers the screen at once, as the shell can move the page under it when it opens (web/sites/files/useFrameLayout.ts), and its content rises into place. From 768px the drawer slides in from its side and the product card grows as it fades in. A native dialog leaves the top layer at once, so useModalDialog.ts marks a closing dialog with data-leaving and closes it when its motion ends. */
-:is(.file-drawer, .file-product-modal):modal { animation: file-dialog-rise-in 400ms cubic-bezier(0.32, 0.72, 0, 1) both, file-dialog-fade-in 200ms ease-out both; }
-:is(.file-drawer, .file-product-modal)[data-leaving] { animation: file-dialog-fall-out 200ms ease-in both, file-dialog-fade-out 200ms ease-in both; }
-.file-viewer:modal, .file-viewer:modal::backdrop { animation: file-dialog-fade-in 250ms ease-out both; }
-.file-viewer:modal .file-viewer-stage { animation: file-dialog-grow-in 400ms cubic-bezier(0.32, 0.72, 0, 1) both; }
-.file-viewer[data-leaving], .file-viewer[data-leaving]::backdrop { animation: file-dialog-fade-out 200ms ease-in both; }
-.file-viewer[data-leaving] .file-viewer-stage { animation: file-dialog-shrink-out 200ms ease-in both; }
-/* The runtime keeps an opening dialog hidden until the shell has placed it (server/files/runtime.go), so its motion waits until then. */
-html[data-instinct-modal-ack][data-instinct-modal-pending] :modal:not([data-leaving]), html[data-instinct-modal-ack][data-instinct-modal-pending] :modal:not([data-leaving])::backdrop, html[data-instinct-modal-ack][data-instinct-modal-pending] :modal:not([data-leaving]) * { animation-play-state: paused; }
-@keyframes file-dialog-rise-in { from { transform: translateY(48px); } }
-@keyframes file-dialog-fall-out { to { transform: translateY(48px); } }
-@keyframes file-drawer-in { from { transform: translateX(var(--file-drawer-from)); } }
-@keyframes file-drawer-out { to { transform: translateX(var(--file-drawer-from)); } }
-@keyframes file-dialog-grow-in { from { transform: scale(0.96); } }
-@keyframes file-dialog-shrink-out { to { transform: scale(0.96); } }
-@keyframes file-dialog-fade-in { from { opacity: 0; } }
-@keyframes file-dialog-fade-out { to { opacity: 0; } }
-@media (min-width: 768px) {
-    .file-drawer { --file-drawer-from: 100%; }
-    .file-drawer:dir(rtl) { --file-drawer-from: -100%; }
-    .file-drawer:modal { animation: file-drawer-in 500ms cubic-bezier(0.32, 0.72, 0, 1) both; }
-    .file-drawer[data-leaving] { animation: file-drawer-out 360ms cubic-bezier(0.32, 0.72, 0, 1) both; }
-    .file-product-modal:modal { animation: file-dialog-grow-in 400ms cubic-bezier(0.32, 0.72, 0, 1) both, file-dialog-fade-in 150ms ease-out both; }
-    .file-product-modal[data-leaving] { animation: file-dialog-shrink-out 200ms ease-in both, file-dialog-fade-out 200ms ease-in both; }
-    .file-product-modal:modal::backdrop { animation: file-dialog-fade-in 250ms ease-out both; }
-    .file-product-modal[data-leaving]::backdrop { animation: file-dialog-fade-out 200ms ease-in both; }
-}
-@media (prefers-reduced-motion: reduce) {
-    :is(.file-drawer, .file-product-modal, .file-viewer):modal, :is(.file-drawer, .file-product-modal, .file-viewer):modal::backdrop { animation: file-dialog-fade-in 150ms ease-out both; }
-    :is(.file-drawer, .file-product-modal, .file-viewer)[data-leaving], :is(.file-drawer, .file-product-modal, .file-viewer)[data-leaving]::backdrop { animation: file-dialog-fade-out 150ms ease-in both; }
-    :is(.file-viewer:modal, .file-viewer[data-leaving]) .file-viewer-stage { animation: none; }
-}
-/* Focus handed back after a click or tap closes a dialog carries no ring; it outranks any host's focus ring, which cannot know about it. */
-[data-quiet-focus]:focus { outline: none !important; }
-
-/* Image frame: the card every rendered image shares */
-.file-image {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 16px 16px 16px;
-    background: var(--ds-white);
-    color: var(--ds-ink);
-    border-radius: 24px;
-    overflow: hidden;
-    font-family: var(--file-font-text);
-    font-size: var(--file-text);
-    font-weight: 350;
-    line-height: 24px;
-    letter-spacing: calc(-0.01em * var(--file-tracking));
-}
-.file-image[data-ratio="portrait"] { width: 390px; height: 480px; }
-.file-image[data-ratio="square"] { width: 390px; height: 390px; }
-.file-image[data-ratio="landscape"] { width: 480px; height: 360px; }
-.file-image-body { display: flex; flex-direction: column; gap: 36px; flex: 1; min-height: 0; overflow: hidden; }
-.file-image-body > .file-card { min-height: 0; padding: 0; max-width: none; background: transparent; }
-.file-image-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex: none; margin: 0 0 -2px; padding: 16px 0 4px; border-top: 1px solid var(--ds-hairline); color: var(--ds-ink-2); }
-.file-image-footer > span { color: var(--ds-ink-3); }
-.file-image-footer > span:empty { display: none; }
-.file-image-footer > span:empty + .file-wordmark { margin-inline-start: auto; }
-
-/* Product image: the single-product PNG */
-.file-product-image-photo { position: relative; flex: 1; min-height: 0; }
-.file-product-image-photo img, .file-product-image-photo .file-product-empty { width: 100%; height: 100%; border-radius: 20px; background: var(--ds-raised); aspect-ratio: auto; }
-/* Cover, never contain: a contained photo bands the frame wherever its ratio differs from the slot. */
-.file-product-image-photo img { display: block; object-fit: cover; }
-.file-product-image-tag { position: absolute; top: 12px; inset-inline-start: 12px; box-sizing: border-box; min-width: 32px; height: 32px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--ds-ink); color: var(--ds-white); font-size: 18px; font-weight: 500; line-height: 1; letter-spacing: calc(-0.01em * var(--file-tracking)); }
-.file-product-image-tag.is-pick { background: var(--ds-ink); }
-.file-product-image-copy { display: flex; flex-direction: column; gap: 2px; flex: none; }
-.file-product-image .file-image-body { gap: 16px; }
-.file-product-image .file-image-footer { padding-top: 10px; font-size: var(--file-small); line-height: 18px; }
-.file-product-image .file-product-name { overflow-wrap: break-word; }
-.file-product-image-variant { display: flex; align-items: center; gap: 12px; min-width: 0; margin-top: 6px; }
-/* The frame body clips at its edge, so the dots leave room for the ring and its 1px line. */
-.file-product-image-variant .file-dots { gap: 5px; padding-block: 1px; padding-inline: 4px 0; }
-.file-product-image-variant .file-dot { width: 14px; height: 14px; }
-.file-product-image-size { flex: none; margin-inline-start: auto; color: var(--ds-ink-2); font-size: var(--file-small); line-height: 20px; }
-
-/* Rendered images keep the smaller scale inside their fixed frame; the body size is for pages */
-.file-image .file-card { font-size: var(--file-small); line-height: 20px; }
-.file-image .file-title { font-size: 24px; }
-.file-image .file-group-heading { font-size: 18px; }
-.file-image .file-intro, .file-image .file-p, .file-image .file-bullets, .file-image .file-key { line-height: 20px; }
-/* A figure in a fixed frame shrinks its image to the room left, so the caption stays inside the frame. */
-.file-image .file-figure { min-height: 0; }
-.file-image .file-figure img { min-height: 0; }
-.file-image .file-figure:not([data-fit="cover"]) img { object-fit: contain; }
-.file-image .file-figure figcaption { flex: none; }
-
-/* Desktop */
-@media (min-width: 768px) {
-    .file-ground { padding: 36px; }
-    .file-card { --file-pad-x: 36px; padding: 36px; }
-    .file-card[data-width="phone"] { --file-pad-x: 24px; padding: 24px 24px; }
-    .file-title { font-size: 36px; }
-    .file-intro, .file-closing, .file-p { max-width: 72ch; }
-    .file-product-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-    .file-product-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 28px; align-items: start; }
-    .file-product-modal { width: min(920px, calc(100% - 32px)); height: auto; max-height: calc(100dvh - 32px); margin: auto; border-radius: 16px; box-shadow: var(--ds-shadow-modal); }
-    .file-product-modal::backdrop { background: var(--ds-scrim); }
-    .file-drawer { inset-inline: auto 0; width: min(520px, 46%); box-shadow: var(--ds-shadow-modal); }
-    .file-drawer::backdrop { background: transparent; }
-    .file-product.is-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-    .file-bleed { padding-inline: var(--file-pad-x) 0; scroll-padding-inline: var(--file-pad-x) 0; }
-    .file-product-media .file-photos, .file-product-gallery .file-photos { margin-inline: 0; padding-inline: 0; }
-    .file-product-media > .file-strip, .file-product-gallery > .file-strip { margin-inline: 0; }
-    .file-product-detail .file-product-info { position: sticky; top: 56px; }
-    .file-product-gallery .file-photos { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; overflow: visible; }
-    .file-product-gallery .file-photos:not(.is-single) { height: auto; }
-    .file-product-gallery .file-photos img, .file-product-gallery .file-photos:not(.is-single) img { width: 100%; height: auto; }
-    .file-product-media .file-photos { display: block; overflow: visible; height: auto; }
-    .file-product-media .file-photos:not(.is-single) { height: auto; }
-    .file-product-media .file-photos > .file-product-zoom:not(:first-child) { display: none; }
-    .file-product-media .file-photos > .file-product-zoom, .file-product-gallery .file-photos > .file-product-zoom { width: 100%; height: auto; }
-    .file-product-media .file-photos img { width: 100%; height: auto; max-height: calc(100cqw * 4 / 3); object-fit: cover; }
-    .file-product-thumbs { display: flex; }
-}
-
-@media (max-width: 600px) {
-    .file-card .file-button, .file-card .file-product-toggle { min-height: 44px; }
-    .file-card .file-button[data-state] { --file-button-inset: 14px; }
-    .file-card .file-button.is-pill { --file-button-icon-pad: 14px; }
-    .file-viewer .file-viewer-button:not(.file-close) { width: 44px; height: 44px; }
-    .file-close, .file-card .file-close { height: 32px; min-height: 32px; }
-    .file-swatches { gap: 12px; }
-    .file-size, .file-card .file-size { height: 32px; min-height: 32px; min-width: 38px; }
-}
-
-.file-data-table { min-width: 100%; }
-.file-data-table caption { text-align: start; color: var(--ds-ink-2); padding-bottom: 16px; }
-.file-data-table th, .file-data-table td { min-width: 120px; max-width: 32ch; white-space: normal; overflow-wrap: anywhere; }
-/* Three columns fit a phone's column at rest; a table with more still scrolls. */
-@media (max-width: 600px) { .file-data-table th, .file-data-table td { min-width: 88px; } }
-.file-data-table [data-numeric] { text-align: end; }
-.file-data-table th button { background: none; border: 0; padding: 10px 0; color: inherit; font: inherit; text-align: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-/* Compare columns: subgrid keeps every row level across columns; the last column ends on the text margin. */
-.file-compare { --file-compare-col: var(--file-product-col); display: grid; grid-auto-flow: column; grid-auto-columns: var(--file-compare-col); column-gap: 16px; margin-inline: calc(-1 * var(--file-pad-x)); padding: 0 var(--file-pad-x); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline-start: var(--file-pad-x); scrollbar-width: none; }
-.file-compare::-webkit-scrollbar { display: none; }
-/* Focus returns to the scroller after a dialog closes, and Safari then treats it as keyboard focus; the column heads carry the visible focus instead. */
-.file-compare:focus, .file-compare-head:focus:not(:focus-visible) { outline: none; }
-.file-compare-column, .file-compare-column > dl { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; min-width: 0; margin: 0; }
-.file-compare-column { scroll-snap-align: start; }
-.file-compare-column > dl { grid-row: 2 / -1; }
-.file-compare-head { display: flex; flex-direction: column; gap: 12px; padding: 0 0 12px; border: 0; background: none; text-align: start; color: inherit; font: inherit; }
-button.file-compare-head { cursor: pointer; }
-.file-compare-photo { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: clip; background: var(--ds-raised); }
-.file-compare-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* An option without a photo shows its title in the photo's place, so its column never reads as missing content. */
-.file-compare-photo-name { box-sizing: border-box; display: grid; place-items: center; height: 100%; padding: 16px; text-align: center; overflow-wrap: anywhere; font-family: var(--file-font-display); font-size: 22px; line-height: 1.15; letter-spacing: calc(-0.02em * var(--file-tracking)); color: var(--ds-ink-2); }
-.file-compare-tags { position: absolute; top: 8px; inset-inline: 8px; display: flex; gap: 4px; align-items: flex-start; }
-.file-compare-tags > .file-badge { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.file-compare-column.is-selected .file-compare-photo { box-shadow: inset 0 0 0 2px var(--ds-ink); }
-.file-compare-tags .file-badge { gap: 4px; }
-.file-compare-open { display: inline-flex; align-items: center; gap: 2px; margin-top: -8px; color: var(--ds-ink); line-height: 20px; }
-.file-compare-head > strong { font-weight: 600; line-height: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.file-compare-cell { padding: 8px 0; border-top: 1px solid var(--ds-hairline); }
-.file-compare-cell > dt { margin: 0; }
-.file-compare-cell > dd { margin: 0; display: flex; flex-direction: column; font-size: var(--file-text); line-height: 24px; }
-.file-compare-cell.is-best > dd { font-weight: 600; }
-.file-chart details { border-top: 1px solid var(--ds-hairline); padding-top: 12px; }
-/* The kit draws the disclosure triangle itself, since the browser's marker takes no gap; it turns down when open. */
-.file-chart details > summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; min-height: 24px; padding: 10px 0; font-weight: 600; }
-.file-chart details > summary::-webkit-details-marker { display: none; }
-.file-chart details > summary::before { content: ""; flex: none; width: 8px; height: 10px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform 120ms; }
-.file-chart details[open] > summary::before { transform: rotate(90deg); }
-.file-chart details > summary:dir(rtl)::before { transform: scaleX(-1); }
-.file-chart details[open] > summary:dir(rtl)::before { transform: rotate(90deg); }
-@media (prefers-reduced-motion: reduce) { .file-chart details > summary::before { transition: none; } }
-.file-chart details > :not(summary) { margin-top: 12px; }
-/* A chart's data reads as body text throughout: caption, headings and row headings in primary ink, not the chart's small labels. */
-.file-chart details .file-data-table { color: var(--ds-ink); font-size: var(--file-text); line-height: 24px; }
-.file-chart details .file-data-table :is(caption, tbody th) { color: var(--ds-ink); }
-/* Bars of non-negative values: a rounded fill per row with its emoji and label written over it, the value at the row's end. */
-.file-filled-bars { display: grid; gap: 6px; }
-.file-filled-bar { position: relative; display: flex; align-items: center; gap: 8px; min-height: 36px; padding-inline: 12px; font-size: var(--file-text); line-height: 20px; color: var(--ds-ink); }
-/* Every fill is teal at low opacity, so the colour stays the design system's own and the label over it reads. */
-.file-filled-bar-fill { position: absolute; inset-block: 0; inset-inline-start: 0; max-width: 100%; border-radius: 6px; opacity: 0.2; }
-.file-filled-bar > :not(.file-filled-bar-fill) { position: relative; }
-.file-filled-bar-icon { flex: none; font-size: var(--file-text); line-height: 1; }
-.file-filled-bar-label { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.file-filled-bar-value { flex: none; white-space: nowrap; font-weight: 500; }
-.file-filled-bar-note { color: var(--ds-ink-2); font-weight: 350; }
-.file-signed-bars { display: grid; gap: 14px; }
-.file-signed-bars > div { display: grid; grid-template-columns: minmax(50px, 1fr) minmax(60px, 2fr) minmax(30px, auto); align-items: center; gap: 12px; }
-.file-signed-bars strong { text-align: end; font-weight: 600; }
-/* A bar stretches across its column at the 24px height it is drawn at. */
-.file-signed-bars svg { height: 24px; }
-/* A bar grows from the label's side, so on a right-to-left page it grows leftward. */
-.file-signed-bars svg:dir(rtl) { transform: scaleX(-1); }
-.file-bar-labels { display: flex; text-align: center; direction: ltr; }
-.file-bar-labels > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.file-chart-readout { margin: 0; min-height: 40px; color: var(--ds-ink-2); }
-/* The point being read is in primary ink; the target after it stays secondary. */
-.file-chart-readout-point { color: var(--ds-ink); }
-.file-drawn-chart .file-chart-axis { white-space: normal; }
-.file-drawn-chart .file-chart-axis span:last-child { text-align: end; }
-
-.file-image .file-chart details, .file-image .file-chart-readout { display: none; }
-
-/* Paper keeps small units whole and headings with what follows. Photos and cards stay breakable: holding a tall one whole pushes it to the next page and leaves a blank one behind. */
-@media print {
-    .file-ground { background: var(--ds-white); padding: 0; }
-    .file-card, .file-ground .file-card { box-shadow: none; max-width: none; border-radius: 0; }
-    .file-photos, .file-table-scroll { overflow: visible; }
-    .file-strip-arrows, .file-chart details { display: none; }
-    .file-row, .file-facts > div, .file-steps li, .file-callout, .file-key, .file-chart, .file-table tr, .file-table td, .file-sparkline, .file-range, .file-stack-part, .file-compare-cell, .file-recommendation-header, .file-product.is-tile, .file-figure figcaption { break-inside: avoid; }
-    .file-title, .file-group-label, .file-group-heading, .file-group-head, .file-heading, .file-recommendation-header, .file-chart-head { break-after: avoid; }
-    .file-data-table { min-width: 0; }
-    .file-data-table th, .file-data-table td { min-width: 0; }
-}
-
-[lang|="ar"], [lang|="fa"], [lang|="ur"] { --file-tracking: 0; letter-spacing: 0; }
-
-</style><style>html, body { margin: 0; }</style><style>
-html, body, #root { margin: 0; min-height: 100%; }
-body { background: var(--ds-page); direction: rtl; }
-
-.mz-nav, .mz-hero, .mz-strip, .mz-sec, .mz-final, .mz-close {
-    font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
-}
-
-/* ---------- nav ---------- */
-.mz-nav {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 4px 0 14px;
-    border-bottom: 1px solid #EDE7D6;
-    font-size: 14px;
-}
-.mz-mark { font-weight: 700; color: #0A111F; font-size: 16px; }
-.mz-navlinks { display: flex; gap: 18px; }
-.mz-navlinks a, .mz-navcta a { color: #4A5160; text-decoration: none; }
-.mz-navlinks a:hover, .mz-navcta a:hover { color: #0A111F; }
-.mz-navcta { margin-inline-start: auto; }
-.mz-navcta a { display: inline-block; padding: 8px 16px; border-radius: 999px; background: #0A111F; color: #FDFCF3; font-weight: 700; }
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--accent)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-2)}
+.btn-ghost{background:var(--white);border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);}
+.btn-sm{padding:9px 16px;font-size:14px}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7}
 
 /* ---------- hero ---------- */
-.mz-hero {
-    background: #0A111F;
-    color: #FDFCF3;
-    border-radius: 20px;
-    padding: 28px 24px 0;
-    margin-top: 18px;
-    overflow: hidden;
+.hero{padding:70px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:54px;align-items:center}
+.chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent-soft);color:var(--accent);
+  border:1px solid #d3e5e1;border-radius:999px;
+  padding:5px 14px;font-size:13px;font-weight:600;
 }
-.mz-h1 { margin: 0; font-size: clamp(29px, 5.2vw, 50px); line-height: 1.18; font-weight: 700; letter-spacing: 0; }
-.mz-sub { margin: 14px 0 0; max-width: 54ch; color: #D9D6C8; font-size: 16px; line-height: 1.75; }
-.mz-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-.mz-fine { margin: 14px 0 0; font-size: 13px; color: #A9A597; }
-.mz-fine-inv { color: #C9C6B8; }
-.mz-hero-shot {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 30px 0 -56px;
-    border-radius: 12px 12px 0 0;
-    border: 1px solid rgba(233, 197, 94, 0.4);
-    border-bottom: 0;
+.hero h1{font-size:clamp(27px,2.7vw,38px);margin:20px 0 0;line-height:1.38}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{color:var(--muted);font-size:18px;margin-top:18px;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.hero-facts span{display:inline-flex;align-items:center;gap:7px}
+.hero-facts svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:1.8}
+
+.shot{
+  border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;
+  background:var(--white);box-shadow:var(--shadow);
 }
-
-/* ---------- buttons ---------- */
-.mz-btn {
-    display: inline-block;
-    box-sizing: border-box;
-    padding: 14px 26px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 1;
-    text-decoration: none;
+.shot img{width:100%;height:auto}
+.hero-shot{margin-top:52px;border-radius:16px}
+.hero-shot .shot-bar{
+  display:flex;align-items:center;gap:7px;padding:11px 14px;
+  border-bottom:1px solid var(--line);background:#fdfcfa;
 }
-.mz-btn-primary { background: #E9C55E; color: #0A111F; }
-.mz-btn-primary:hover { background: #F2D37E; }
-.mz-btn-ghost { color: #FDFCF3; box-shadow: inset 0 0 0 1px rgba(253, 252, 243, 0.35); }
-.mz-btn-ghost:hover { box-shadow: inset 0 0 0 1px rgba(253, 252, 243, 0.75); }
-.mz-btn-off { cursor: default; }
-.mz-btn-block { display: block; width: 100%; max-width: 360px; text-align: center; }
-.mz-btn:focus-visible, .mz-video:focus-visible, .mz-nav a:focus-visible { outline: 2px solid #E9C55E; outline-offset: 3px; }
+.dot{width:9px;height:9px;border-radius:50%;background:#e0d9cc}
+.shot-label{margin-inline-start:auto;font-size:12px;color:#8a8578}
 
-/* ---------- strip ---------- */
-.mz-strip { margin-top: 22px; padding: 14px 0; border-top: 1px solid #EDE7D6; border-bottom: 1px solid #EDE7D6; }
-.mz-strip p { margin: 0; font-size: 13px; line-height: 1.7; color: #6B6F79; text-align: center; }
+/* ---------- generic section ---------- */
+.section{padding:88px 0;scroll-margin-top:78px}
+.section.alt{background:var(--paper-2);border-block:1px solid var(--line)}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head.center{margin:0 auto 46px;text-align:center}
+.kicker{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:12px}
+.sec-head h2{font-size:clamp(24px,2.6vw,34px)}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:17px}
 
-/* ---------- sections ---------- */
-.mz-sec { margin-top: clamp(26px, 3.4vw, 44px); }
-.mz-eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #8A6D1F; }
-.mz-h2 { margin: 0; font-size: clamp(21px, 2.6vw, 30px); line-height: 1.32; font-weight: 700; color: #0A111F; }
-.mz-body { margin: 10px 0 0; font-size: 16px; line-height: 1.75; color: #4A5160; max-width: 56ch; }
-.mz-fig { display: block; width: 100%; height: auto; margin-top: 16px; border-radius: 14px; border: 1px solid #E6DCBE; }
-.mz-cap { margin: 8px 0 0; font-size: 13px; color: #8B8E96; }
-
-.mz-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
-.mz-list li { position: relative; padding-inline-start: 18px; font-size: 16px; line-height: 1.7; color: #4A5160; }
-.mz-list li::before { content: ""; position: absolute; inset-inline-start: 0; top: 12px; width: 8px; height: 2px; background: #C9A227; }
-
-/* ---------- videos ---------- */
-.mz-videos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 18px; }
-.mz-video { display: block; text-decoration: none; color: inherit; }
-.mz-vthumb { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid #E6DCBE; background: #0A111F; }
-.mz-vthumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.mz-play { position: absolute; inset-inline-start: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 50%; background: rgba(10, 17, 31, 0.75); }
-.mz-play::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-45%, -50%); border-style: solid; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent #E9C55E; }
-.mz-vdur { position: absolute; inset-inline-end: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(10, 17, 31, 0.8); color: #FDFCF3; font-size: 12px; }
-.mz-vtitle { display: block; margin-top: 10px; font-weight: 700; font-size: 15px; color: #0A111F; }
-.mz-vnote { display: block; margin-top: 4px; font-size: 13px; line-height: 1.6; color: #6B6F79; }
-.mz-video:hover .mz-vtitle { color: #8A6D1F; }
-
-/* ---------- steps ---------- */
-.mz-steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; }
-.mz-steps li { display: grid; gap: 6px; padding: 18px 0; border-top: 1px solid #EDE7D6; }
-.mz-step-n { font-size: 13px; font-weight: 700; color: #8A6D1F; }
-.mz-step-t { font-size: 17px; font-weight: 700; color: #0A111F; }
-.mz-step-b { font-size: 15px; line-height: 1.7; color: #4A5160; }
-
-/* ---------- final ---------- */
-.mz-final { margin-top: clamp(32px, 4vw, 56px); background: #0A111F; border-radius: 20px; padding: 32px 24px; }
-.mz-h2-inv { color: #FDFCF3; }
-.mz-body-inv { color: #D9D6C8; margin: 12px 0 24px; }
-.mz-close { margin: 24px 0 0; font-size: 13px; color: #8B8E96; }
-
-@media (min-width: 768px) {
-    .mz-hero { padding: 48px 44px 0; border-radius: 24px; }
-    .mz-nav { padding-bottom: 16px; }
-    .mz-videos { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .mz-steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .mz-steps li { border-top: 2px solid #0A111F; padding-top: 16px; }
-    .mz-final { padding: 44px; border-radius: 24px; }
+/* ---------- problem ---------- */
+.problem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.prob{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 26px 24px;display:flex;gap:16px;
 }
+.prob-ico{
+  flex:0 0 40px;height:40px;border-radius:10px;background:#f6f2ea;
+  display:grid;place-items:center;border:1px solid var(--line);
+}
+.prob-ico svg{width:20px;height:20px;stroke:#8d6b3f;fill:none;stroke-width:1.7}
+.prob h3{font-size:17px;margin-bottom:6px}
+.prob p{color:var(--muted);font-size:15px;line-height:1.8}
 
-@media (max-width: 520px) {
-    .mz-navlinks { display: none; }
+/* ---------- features ---------- */
+.slider{position:relative}
+.slides{display:grid}
+.fslide{
+  grid-area:1/1;opacity:0;pointer-events:none;
+  background:var(--white);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;box-shadow:var(--shadow);
+  transition:opacity .4s ease;
 }
+.fslide.is-active{opacity:1;pointer-events:auto}
+.fslide-shot{aspect-ratio:16/9;overflow:hidden;background:#eef0f2;border-bottom:1px solid var(--line)}
+.fslide-shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.fslide-body{padding:26px 30px 28px}
+.fslide-body h3{font-size:19px}
+.fslide-body p{color:var(--muted);font-size:16px;margin-top:8px;max-width:78ch}
+.slider-ctrl{display:flex;align-items:center;gap:14px;margin-top:20px}
+.sbtn{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);
+  background:var(--white);display:grid;place-items:center;cursor:pointer;
+  transition:border-color .15s,background .15s;flex:0 0 auto;
+}
+.sbtn:hover{border-color:var(--ink);background:#fff}
+.sbtn svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sdots{display:flex;align-items:center;gap:8px}
+.sdot{
+  width:9px;height:9px;border-radius:99px;border:0;padding:0;
+  background:#d6cfc2;cursor:pointer;transition:width .2s,background .2s;
+}
+.sdot.is-on{background:var(--accent);width:26px}
+.slider-count{margin-inline-start:auto;font-size:13.5px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
 
-@media (max-width: 520px) {
-    .mz-hero { padding-bottom: 28px; }
-    .mz-hero-shot { display: none; }
-    .mz-navcta a { padding: 7px 14px; font-size: 13px; }
-    .mz-mark { font-size: 15px; }
-    .mz-step-n { font-size: 15px; }
+/* ---------- video ---------- */
+.video-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start}
+.player{border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;background:#0f1a24;box-shadow:var(--shadow)}
+.player video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.player-cap{padding:16px 20px;background:var(--white);border-top:1px solid var(--line)}
+.player-cap strong{font-size:16px}
+.player-cap span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chapters{display:flex;flex-direction:column;gap:10px}
+.chap{
+  display:flex;align-items:center;gap:14px;background:var(--white);
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;
 }
+.chap img{width:88px;height:50px;object-fit:cover;border-radius:7px;border:1px solid var(--line);flex:0 0 auto}
+.chap .t{font-size:14.5px;font-weight:600;line-height:1.5}
+.chap .d{font-size:12.5px;color:var(--muted);margin-inline-start:auto;flex:0 0 auto;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 
-/* ---------- in-page video players ---------- */
-.mz-video { cursor: pointer; }
-.mz-vthumb { cursor: pointer; }
-.mz-vframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #0A111F; z-index: 3; object-fit: contain; }
-.mz-video.is-playing .mz-play, .mz-video.is-playing .mz-vdur { display: none; }
-.mz-vexpand { position: absolute; top: 8px; inset-inline-end: 8px; z-index: 6; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 9px; background: rgba(10, 17, 31, 0.72); color: #FDFCF3; cursor: pointer; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.mz-vexpand:hover { background: rgba(10, 17, 31, 0.92); color: #E9C55E; }
-.mz-vexpand:focus-visible { outline: 2px solid #E9C55E; outline-offset: 2px; }
+/* ---------- install ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;position:relative;
+}
+.step-n{
+  width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-size:15px;font-weight:700;margin-bottom:16px;
+}
+.step h3{font-size:17px}
+.step p{color:var(--muted);font-size:14.5px;margin-top:7px;line-height:1.8}
+.install-extra{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-top:34px}
+.install-extra ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.install-extra li{display:flex;gap:10px;font-size:15px;color:var(--ink-2)}
+.install-extra li svg{width:18px;height:18px;flex:0 0 18px;stroke:var(--accent);fill:none;stroke-width:2;margin-top:6px}
 
-/* ---------- video lightbox ---------- */
-.mz-vlb { position: fixed; inset: 0; z-index: 9996; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(10, 17, 31, 0.96); }
-.mz-vlb[hidden] { display: none; }
-.mz-vlb-video { display: block; width: 100%; max-width: 1100px; max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px); background: #000; border-radius: 10px; }
-.mz-vlb-close { position: fixed; top: 12px; inset-inline-end: 12px; z-index: 9999; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #FDFCF3; color: #0A111F; font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
-body.mz-vlb-open { overflow: hidden; }
+/* ---------- price ---------- */
+.price-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:stretch}
+.plan{
+  background:var(--white);border:1px solid var(--line-2);border-radius:16px;
+  padding:34px 34px 32px;box-shadow:var(--shadow);position:relative;
+}
+.plan .plan-tag{
+  position:absolute;top:-13px;inset-inline-start:34px;background:var(--accent);color:#fff;
+  font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 14px;
+}
+.plan h3{font-size:20px;margin-bottom:6px}
+.plan .plan-sub{color:var(--muted);font-size:15px}
+.price-line{
+  margin:24px 0 6px;padding:20px 0;border-block:1px dashed var(--line-2);
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.price-line .big{font-size:24px;font-weight:700}
+.price-line .note{font-size:14px;color:var(--muted)}
+.plan ul{margin:18px 0 26px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.plan li{display:flex;gap:9px;font-size:14.5px;color:var(--ink-2);line-height:1.7}
+.plan li svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--accent);fill:none;stroke-width:2.2;margin-top:5px}
+.price-side{display:flex;flex-direction:column;gap:16px}
+.side-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.side-card h4{font-size:16px;margin-bottom:6px}
+.side-card p{color:var(--muted);font-size:14.5px;line-height:1.8}
+.side-card.tint{background:var(--accent-soft);border-color:#d3e5e1}
+.side-card.tint h4{color:var(--accent-2)}
 
-/* ---------- image lightbox ---------- */
-.mz-fig, .mz-hero-shot { cursor: zoom-in; }
-.mz-lb { position: fixed; inset: 0; z-index: 9998; display: flex; padding: 16px; background: rgba(10, 17, 31, 0.95); overflow: hidden; overscroll-behavior: contain; touch-action: none; }
-.mz-lb[hidden] { display: none; }
-.mz-lb-img { display: block; margin: auto; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); border-radius: 10px; background: #FDFCF3; touch-action: none; transform-origin: 50% 50%; will-change: transform; cursor: zoom-in; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
-.mz-lb-img.is-zoomed { cursor: grab; }
-.mz-lb-close { position: fixed; top: 12px; inset-inline-end: 12px; z-index: 9999; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #FDFCF3; color: #0A111F; font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
-body.mz-lb-open { overflow: hidden; }
+/* ---------- trial band ---------- */
+.trial{
+  background:var(--ink);color:#fff;border-radius:20px;padding:46px 44px;
+  display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center;
+}
+.trial h2{font-size:clamp(22px,2.4vw,30px);color:#fff}
+.trial p{color:#c3ccd4;margin-top:12px;font-size:16px}
+.trial .trial-steps{display:flex;flex-direction:column;gap:12px;font-size:15px}
+.trial .trial-steps div{display:flex;gap:11px;align-items:center;color:#dfe5ea}
+.trial .trial-steps b{
+  width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);
+  display:grid;place-items:center;font-size:13px;flex:0 0 26px;border:1px solid rgba(255,255,255,.18)
+}
+.trial .btn-accent{background:#fff;color:var(--ink)}
+.trial .btn-accent:hover{background:var(--accent-soft)}
 
-/* ---------- hero banner (product-site pass) ---------- */
-.mz-hero {
-    background: radial-gradient(115% 85% at 100% 0%, #17263F 0%, #0A111F 58%);
-    border-radius: 20px;
-    padding: 22px 20px 0;
-    margin-top: 16px;
-    overflow: hidden;
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.contact-card{
+  background:var(--white);border:1px solid var(--line-2);border-radius:16px;padding:32px;
+  box-shadow:var(--shadow);
 }
-.mz-hero-copy { max-width: 620px; }
-.mz-brand { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; }
-.mz-logo { flex: none; width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: #E9C55E; background: rgba(233, 197, 94, 0.10); box-shadow: inset 0 0 0 1.5px #C9A227; }
-.mz-brandname { display: block; font-size: 16px; font-weight: 700; color: #FDFCF3; line-height: 1.15; }
-.mz-brandtag { display: block; margin-top: 3px; font-size: 11.5px; color: #A9A597; }
-.mz-hero .mz-h1 { font-size: clamp(27px, 7.4vw, 50px); line-height: 1.16; }
-.mz-hero .mz-sub { margin: 12px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.7; }
-.mz-hero .mz-cta { margin-top: 20px; gap: 10px; }
-.mz-hero .mz-fine { margin: 10px 0 0; font-size: 12.5px; }
-.mz-hero-media { margin: 22px -20px 0; }
-.mz-hero-frame { border: 2px solid #C9A227; border-bottom: 0; border-radius: 14px 14px 0 0; background: #0A111F; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); }
-.mz-hero .mz-hero-shot { display: block; width: 100%; height: auto; margin: 0; }
+.contact-card .row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.contact-card .row:last-of-type{border-bottom:0}
+.contact-card .row-link{transition:background .15s;border-radius:8px;padding-inline:10px;margin-inline:-10px}
+.contact-card .row-link:hover{background:#faf8f4}
+.contact-card .row svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.8;flex:0 0 20px}
+.contact-card .row .lbl{font-size:13px;color:var(--muted)}
+.contact-card .row .val{font-size:16px;font-weight:600}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 
-@media (min-width: 820px) {
-    .mz-hero {
-        display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-        gap: 28px;
-        align-items: center;
-        padding-block-start: 34px;
-        padding-inline-start: 36px;
-        padding-inline-end: 0;
-        padding-block-end: 0;
-        border-radius: 24px;
-    }
-    .mz-hero-copy { padding-bottom: 34px; }
-    .mz-hero-media { margin: 0; align-self: end; }
-    .mz-hero-frame { border-radius: 14px 0 0 0; }
-    .mz-hero .mz-h1 { font-size: clamp(34px, 3.4vw, 50px); }
-    .mz-hero .mz-sub { font-size: 16px; }
-}
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
+.foot-in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted)}
+.foot-in .brand{font-size:18px;color:var(--ink)}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
 
-/* hero refinements */
-.mz-logo { font-size: 20px; font-weight: 700; line-height: 1; color: #E9C55E; }
-.mz-hero .mz-cta { display: grid; grid-template-columns: 1fr; gap: 10px; }
-.mz-hero .mz-cta .mz-btn { text-align: center; }
-@media (min-width: 820px) {
-    .mz-hero { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 32px; }
-    .mz-hero .mz-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-    .mz-hero-shot { aspect-ratio: 4 / 3; object-fit: cover; object-position: 100% 0; }
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .video-grid{grid-template-columns:1fr;gap:24px}
+  .price-grid{grid-template-columns:1fr}
+  .trial{grid-template-columns:1fr;padding:36px 28px}
+  .contact-grid{grid-template-columns:1fr}
+  .install-extra{grid-template-columns:1fr}
+  .problem-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .nav{display:none}
+  .section{padding:64px 0}
 }
-
-@media (min-width: 820px) {
-    .mz-hero { align-items: stretch; }
-    .mz-hero-media { align-self: stretch; display: flex; }
-    .mz-hero-frame { flex: 1; display: flex; }
-    .mz-hero-shot { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 100% 0; }
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .head-in{height:64px;gap:12px}
+  .head-cta .btn-ghost{display:none}
+  .head-cta .btn-primary{padding:9px 14px;font-size:13.5px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .plan{padding:28px 22px}
+  .plan ul{grid-template-columns:1fr}
+  .hero{padding-top:44px}
+  .hero-facts{gap:8px 16px}
+  .trial{padding:30px 22px}
+  .contact-card{padding:24px}
+  .chap img{width:72px;height:41px}
 }
-
-/* ---------- program logo (app mark: scales in a gold rounded square) ---------- */
-.mz-logo { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(150deg, #E9C55E 0%, #C9A227 100%); box-shadow: 0 2px 7px rgba(201, 162, 39, 0.35); flex: none; }
-.mz-logo svg { display: block; width: 24px; height: 24px; }
-.mz-logo-sm { width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 1px 4px rgba(201, 162, 39, 0.3); }
-.mz-logo-sm svg { width: 17px; height: 17px; }
-.mz-mark { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; color: #0A111F; }
-
-/* ---------- section cards + stronger headings ---------- */
-.mz-sec {
-    position: relative;
-    background: #FFFFFF;
-    border: 1px solid #E9E2D0;
-    border-radius: 18px;
-    padding: 24px 20px 20px;
-    margin-top: 18px;
-    box-shadow: 0 1px 2px rgba(10, 17, 31, 0.04), 0 10px 26px rgba(10, 17, 31, 0.06);
-    overflow: hidden;
-}
-.mz-sec::before {
-    content: "";
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #C9A227 0%, #E9C55E 100%);
-}
-.mz-eyebrow {
-    display: inline-block;
-    margin: 0;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: rgba(201, 162, 39, 0.14);
-    color: #8A6D1F;
-    font-size: 12px;
-    font-weight: 700;
-}
-.mz-h2 { margin: 12px 0 0; font-size: clamp(26px, 4.4vw, 34px); line-height: 1.24; }
-.mz-sec .mz-body { margin-top: 12px; }
-.mz-sec .mz-fig { margin-top: 18px; }
-.mz-sec .mz-list { margin-top: 16px; }
-.mz-sec .mz-videos { margin-top: 18px; }
-.mz-strip { background: #FFFFFF; border: 1px solid #E9E2D0; border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 18px rgba(10, 17, 31, 0.05); }
-
-@media (min-width: 820px) {
-    .mz-sec { padding: 30px 28px 26px; margin-top: 22px; border-radius: 20px; }
-    .mz-h2 { font-size: clamp(28px, 2.5vw, 34px); }
-}
-
-/* bigger section tab (eyebrow pill) */
-.mz-eyebrow { font-size: 15px; padding: 7px 15px; line-height: 1.35; white-space: nowrap; }
-@media (min-width: 820px) {
-    .mz-eyebrow { font-size: 16px; padding: 8px 18px; }
-}
-
-/* ---------- statement strip under the banner ---------- */
-.mz-strip { margin-top: 26px; padding: 22px 20px; border-radius: 16px; }
-.mz-strip-line { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; font-size: clamp(16px, 1.45vw, 19px); font-weight: 600; line-height: 1.6; color: #0A111F; text-align: center; }
-.mz-strip-line span { position: relative; }
-.mz-strip-line span + span { padding-inline-start: 30px; }
-.mz-strip-line span + span::before { content: ""; position: absolute; inset-inline-start: 11px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #C9A227; }
-
-@media (max-width: 560px) {
-    .mz-strip-line { font-size: 16px; }
-    .mz-strip-line span + span { padding-inline-start: 24px; }
-    .mz-strip-line span + span::before { inset-inline-start: 9px; }
-}
-
-/* statement strip: beat the older .mz-strip p rule */
-.mz-strip .mz-strip-line { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; font-size: clamp(16px, 1.45vw, 19px); font-weight: 600; line-height: 1.6; color: #0A111F; text-align: center; }
-.mz-strip .mz-strip-line span { position: relative; }
-.mz-strip .mz-strip-line span + span { padding-inline-start: 30px; }
-.mz-strip .mz-strip-line span + span::before { content: ""; position: absolute; inset-inline-start: 11px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #C9A227; }
-@media (max-width: 560px) {
-    .mz-strip .mz-strip-line { font-size: 16px; }
-    .mz-strip .mz-strip-line span + span { padding-inline-start: 24px; }
-    .mz-strip .mz-strip-line span + span::before { inset-inline-start: 9px; }
-}
-/* ---------- the statement block ends, the login card follows directly ---------- */
-#features { position: relative; padding-top: 0; }
-#features::before { content: none; display: none; }
-#features > .mz-sec:first-child { margin-top: 0; }
-
-/* ---------- login card: the form itself, framed on the app navy ---------- */
-.mz-sec .mz-fig-form {
-    box-sizing: border-box;
-    display: block;
-    width: 100%;
-    max-width: 498px;
-    height: auto;
-    margin: 20px auto 0;
-    padding: 22px;
-    background: #0A111F;
-    border: 1px solid #1A2434;
-    border-radius: 16px;
-    box-shadow: 0 14px 32px rgba(10, 17, 31, 0.14);
-}
-.mz-sec .mz-fig-form + .mz-cap { text-align: center; }
-/* ---------- hero screenshot: its own framed object inside the navy banner ---------- */
-.mz-hero { padding: 22px 20px 22px; }
-.mz-hero-media { margin: 24px 0 0; }
-.mz-hero-frame {
-    border: 2px solid #C9A227;
-    border-radius: 16px;
-    background: #0A111F;
-    overflow: hidden;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
-}
-.mz-hero .mz-hero-shot { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 14px; }
-
-@media (min-width: 820px) {
-    .mz-hero {
-        padding: 34px 36px 36px;
-        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-        gap: 32px;
-        align-items: center;
-    }
-    .mz-hero-copy { padding-bottom: 0; }
-    .mz-hero-media { margin: 0; align-self: center; display: block; }
-    .mz-hero-frame { flex: none; display: block; }
-    .mz-hero .mz-hero-shot { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 100% 0; }
-}
-/* ---------- Cairo: the page typeface, self-hosted variable family ---------- */
-@font-face {
-    font-family: "Cairo";
-    font-style: normal;
-    font-weight: 200 1000;
-    font-display: swap;
-    src: url("fonts/cairo-arabic.woff2") format("woff2");
-    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
-}
-@font-face {
-    font-family: "Cairo";
-    font-style: normal;
-    font-weight: 200 1000;
-    font-display: swap;
-    src: url("fonts/cairo-latin-ext.woff2") format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-    font-family: "Cairo";
-    font-style: normal;
-    font-weight: 200 1000;
-    font-display: swap;
-    src: url("fonts/cairo-latin.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-html, body, .file-card, .file-card *, .mz-vlb, .mz-vlb *, .mz-lb, .mz-lb * {
-    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
-}
-/* ---------- nav: no top download button; the section links keep their place ---------- */
-.mz-navlinks { margin-inline-start: auto; }
-/* ---------- no top navigation bar: the banner is the first thing on the page ---------- */
-.mz-hero { margin-top: 0; }
-/* banner flush to the top of the page */
-main.file-card { padding-top: 0; }
-.mz-hero { margin-top: 0; }
-/* ---------- statement block under the banner ---------- */
-section.mz-strip { margin-top: 56px; padding: 44px 24px 40px; border-radius: 20px; }
-section.mz-strip p.mz-strip-line { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; text-align: start; font-size: 22px; font-weight: 700; line-height: 1.5; color: #0A111F; }
-section.mz-strip p.mz-strip-line span { position: relative; display: block; padding: 16px 22px 16px 0; padding-inline-start: 22px; padding-inline-end: 0; border-top: 1px solid #EDE7D6; font-size: 22px; font-weight: 700; }
-section.mz-strip p.mz-strip-line span::before { content: ""; position: absolute; inset-inline-start: 0; top: 50%; width: 5px; height: 24px; margin-top: -12px; border-radius: 3px; background: #C9A227; }
-section.mz-strip p.mz-strip-line span + span { padding-inline-start: 22px; }
-section.mz-strip p.mz-strip-line span.mz-strip-lead { padding: 0 0 26px; border-top: 0; font-size: 38px; font-weight: 800; line-height: 1.3; text-align: center; }
-section.mz-strip p.mz-strip-line span.mz-strip-lead::before { content: ""; position: static; display: block; width: 56px; height: 4px; margin: 0 auto 18px; border-radius: 2px; background: #C9A227; }
-@media (min-width: 820px) {
-    section.mz-strip { padding: 60px 48px 52px; }
-    section.mz-strip p.mz-strip-line { grid-template-columns: repeat(4, 1fr); column-gap: 28px; }
-    section.mz-strip p.mz-strip-line span { border-top: 1px solid #EDE7D6; padding-top: 22px; padding-bottom: 6px; font-size: 24px; }
-    section.mz-strip p.mz-strip-line span::before { top: 22px; margin-top: 0; height: 28px; }
-    section.mz-strip p.mz-strip-line span.mz-strip-lead { grid-column: 1 / -1; font-size: 56px; padding: 0 0 40px; border-top: 0; }
-    section.mz-strip p.mz-strip-line span.mz-strip-lead::before { width: 72px; margin-bottom: 22px; }
-}
-@media (min-width: 560px) and (max-width: 819px) {
-    section.mz-strip p.mz-strip-line { grid-template-columns: 1fr 1fr; column-gap: 24px; }
-    section.mz-strip p.mz-strip-line span.mz-strip-lead { grid-column: 1 / -1; font-size: 46px; }
-}
-/* statement block: alignment fixes */
-section.mz-strip p.mz-strip-line { align-items: start; }
-section.mz-strip p.mz-strip-line span.mz-strip-lead { text-wrap: balance; }
-@media (min-width: 820px) {
-    section.mz-strip p.mz-strip-line { grid-template-columns: 1.55fr 1.1fr 1.1fr 0.8fr; }
-    section.mz-strip p.mz-strip-line span { font-size: 23px; white-space: nowrap; }
-}
-/* hero video: same frame, same place; tap for sound */
-.mz-hero .mz-hero-video { cursor: pointer; background: #0A111F; object-position: 50% 50%; }
-@media (min-width: 820px) { .mz-hero .mz-hero-video { object-position: 50% 50%; } }
-/* hero video overlays: same play, duration and expand as the cards */
-.mz-hero-thumb { position: relative; display: block; width: 100%; }
-.mz-hero-thumb.is-playing .mz-play, .mz-hero-thumb.is-playing .mz-vdur { display: none; }
-@media (min-width: 820px) { .mz-hero-thumb { height: 100%; } }
-/* play button dead centre of every video thumbnail */
-.mz-play { inset-inline-start: auto; left: 50%; top: 50%; bottom: auto; width: 56px; height: 56px; margin: -28px 0 0 -28px; box-shadow: inset 0 0 0 2px rgba(233, 197, 94, 0.55); pointer-events: none; }
-.mz-play::after { border-width: 10px 0 10px 16px; }
-/* statement block: the program's tabs, each with its own items underneath */
-section.mz-strip .mz-tabs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; text-align: start; }
-section.mz-strip .mz-tab { position: relative; padding: 16px 22px 16px 0; padding-inline-start: 22px; padding-inline-end: 0; border-top: 1px solid #EDE7D6; }
-section.mz-strip .mz-tab::before { content: ""; position: absolute; inset-inline-start: 0; top: 20px; width: 5px; height: 24px; border-radius: 3px; background: #C9A227; }
-section.mz-strip .mz-tab-name { display: block; font-size: 21px; font-weight: 700; line-height: 1.4; color: #0A111F; }
-section.mz-strip .mz-tab-items { display: block; margin-top: 7px; font-size: 14px; font-weight: 500; line-height: 1.8; color: #6B6F79; }
-@media (min-width: 820px) {
-    section.mz-strip .mz-tabs { grid-template-columns: repeat(3, 1fr); column-gap: 34px; }
-    section.mz-strip .mz-tab { padding-top: 22px; padding-bottom: 18px; }
-    section.mz-strip .mz-tab::before { top: 26px; height: 26px; }
-    section.mz-strip .mz-tab-name { font-size: 22px; }
-    section.mz-strip .mz-tab-items { font-size: 15px; }
-}
-
-/* video cards: one card per video, title and note above the video, same card as the screenshot sections */
-.mz-sec .mz-vtitle { display: block; margin: 0; font-size: 20px; font-weight: 700; line-height: 1.35; color: #0A111F; }
-.mz-sec .mz-vnote { display: block; margin: 6px 0 0; font-size: 14px; line-height: 1.65; color: #6B6F79; }
-.mz-sec .mz-video .mz-vthumb { margin-top: 14px; }
-@media (min-width: 820px) {
-    .mz-sec .mz-vtitle { font-size: 22px; }
-    .mz-sec .mz-vnote { font-size: 15px; }
-    .mz-sec .mz-video .mz-vthumb { margin-top: 16px; }
-}
-
-/* the tab's video sits inside the tab's own card, under its screenshot */
-.mz-sec .mz-video { display: block; margin-top: 16px; }
-.mz-sec .mz-video .mz-vthumb { margin-top: 0; }
-
-/* the archive is part of the files card, not a card of its own */
-.mz-h3 { margin: 26px 0 0; padding-top: 22px; border-top: 1px solid #EDE7D6; font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; line-height: 1.35; color: #0A111F; }
-</style><style>
-.mz-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
-.mz-btn-block { display: flex; width: 100%; max-width: 360px; }
-.mz-win { width: 17px; height: 17px; flex: 0 0 auto; }
 </style>
-</head><body><main dir="rtl" lang="ar" class="file-card" data-width="fluid"><header class="mz-hero"><div class="mz-hero-copy"><div class="mz-brand"><span class="mz-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8.4V20.6"/><path d="M8.4 20.6h7.2"/><path d="M6.2 8.4h11.6"/><circle cx="12" cy="6.4" r="1.15" fill="#FFFFFF" stroke="none"/><path d="M6.2 8.4v1.3"/><path d="M3.5 12.4h5.4L6.2 16.2z"/><path d="M17.8 8.4v1.3"/><path d="M15.1 12.4h5.4l-2.7 3.8z"/></svg></span><span class="mz-brandtext"><span class="mz-brandname">الميزان</span><span class="mz-brandtag">برنامج مكتب المحاماة · ويندوز</span></span></div><h1 class="mz-h1">كل شغل مكتب المحاماة في مكان واحد.</h1><p class="mz-sub">الميزان برنامج ويندوز بيمسك القضايا والموكلين والأتعاب والتقارير والأرشيف، بملف واحد لكل قضية.</p><div class="mz-cta"><p class="mz-fine">النسخة الجديدة قيد التحديث</p></div><p class="mz-fine">ويندوز 10 و11، 64 بت · عربي · فيديوهات بتشرح البرنامج شاشة شاشة</p></div><div class="mz-hero-media"><div class="mz-hero-frame"><div class="mz-hero-thumb" id="mz-hero-card" data-src="videos/v1-intro.mp4"><video class="mz-hero-shot mz-hero-video" src="videos/v1-intro.mp4" poster="img/hero-poster.webp" width="1280" height="720" playsinline webkit-playsinline preload="metadata" aria-label="فيديو المقدمة: الميزان وهو شغال"></video><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">1:08</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div></header><section class="mz-strip" aria-label="نبذة"><p class="mz-strip-line"><span class="mz-strip-lead">كل شغل المكتب، من أول عميل لحد آخر قضية.</span></p><ul class="mz-tabs"><li class="mz-tab"><span class="mz-tab-name">لوحة المتابعة</span><span class="mz-tab-items">التقرير العام للمكتب · جلسات انقضت دون قرار · موكلين بياناتهم ناقصة · بنود تستوجب إجراء عاجل</span></li><li class="mz-tab"><span class="mz-tab-name">العملاء المحتملون</span><span class="mz-tab-items">الاسم والهاتف · المصدر · الحالة · تاريخ المتابعة القادمة · التحويل لموكل</span></li><li class="mz-tab"><span class="mz-tab-name">الموكلون والتوكيلات</span><span class="mz-tab-items">دليل الموكلين · أرقام التوكيلات وتواريخها · بند التوكيل · الخصم والمحكمة</span></li><li class="mz-tab"><span class="mz-tab-name">إدارة ملفات الموكلين</span><span class="mz-tab-items">رقم الملف والسنة · المحكمة والجهة · الموكل والخصم · المواعيد القادمة · البحث والأرشيف · خط سير الملف</span></li><li class="mz-tab"><span class="mz-tab-name">رول الجلسات والأجندة</span><span class="mz-tab-items">المواعيد مرتبة بالتاريخ · المحكمة والدائرة · رقم القضية والموكل · آخر إجراء · جلسات اليوم والأسبوع والشهر</span></li><li class="mz-tab"><span class="mz-tab-name">الأتعاب والحسابات المالية</span><span class="mz-tab-items">المتفق · المتحصل · المتبقي · حالة كل موكل المالية</span></li><li class="mz-tab"><span class="mz-tab-name">المهام الإدارية</span><span class="mz-tab-items">عنوان المهمة · الملف المرتبط · المسؤول · الموعد · الأولوية</span></li></ul></section><div id="features"><section class="mz-sec"><p class="mz-eyebrow">الدخول</p><h2 class="mz-h2">تبدأ من شاشة دخول واحدة.</h2><p class="mz-body">اسم المستخدم وكلمة المرور، وبعدها مكتبك كله قدامك زي ما سيبته: الملفات والمواعيد والأتعاب.</p><img loading="lazy" decoding="async" class="mz-fig mz-fig-form" src="img/login.webp" width="454" height="500" alt="شاشة الدخول داخل البرنامج: شعار الميزان، وعنوان «نظام الميزان القضائي»، وحقل اسم المستخدم، وحقل كلمة المرور، وزر تسجيل الدخول للنظام."/><p class="mz-cap">من داخل البرنامج: شاشة الدخول.</p><div class="mz-video" data-src="videos/v35-setup.mp4" data-title="الواجهة والإعداد أول مرة" role="button" tabindex="0" aria-expanded="false"><span class="mz-vthumb"><img class="mz-vposter" src="img/p35.webp" loading="lazy" decoding="async" alt="شاشة البرنامج: كارت البروفايل بالشعار واسم المكتب والصلاحية، والقايمة الجانبية الكحلي."/><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">1:40</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></section><section class="mz-sec"><p class="mz-eyebrow">لوحة المتابعة</p><h2 class="mz-h2">تفتح البرنامج الصبح تلاقي يومك قدامك.</h2><p class="mz-body">أول ما تفتح البرنامج تلاقي التقرير العام للمكتب: كام جلسة انقضت دون قرار، وكام موكل بياناته ناقصة، وبنود تستوجب إجراء عاجل مرتبة قدامك.</p><img loading="lazy" decoding="async" class="mz-fig" src="img/dashboard.webp" width="2560" height="1440" alt="لوحة المتابعة العامة اليومية داخل البرنامج: التقرير العام للمكتب وبنود تستوجب الإجراء العاجل والقايمة الجانبية."/><p class="mz-cap">من داخل البرنامج: لوحة المتابعة.</p><div class="mz-video" data-src="videos/v34-dashboard.mp4" data-title="لوحة المتابعة" role="button" tabindex="0" aria-expanded="false"><span class="mz-vthumb"><img class="mz-vposter" src="img/p34.webp" loading="lazy" decoding="async" alt="شاشة لوحة المتابعة: قايمة المواعيد القادمة والقايمة الجانبية."/><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">0:46</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></section><section class="mz-sec"><p class="mz-eyebrow">العملاء المحتملون</p><h2 class="mz-h2">كل عميل محتمل متسجل، وله متابعة في ميعادها.</h2><p class="mz-body">بتسجّل الاسم والهاتف والموضوع، وتحدد المصدر والحالة: مهتم أو تم التعاقد أو ملغي، ولكل عميل تاريخ متابعة قادمة. ولما يتم التعاقد تحوّله لموكل بضغطة: بيتفتح ملفه وتكمّل كل بياناته وتوكيله من تبويب الموكلين.</p><img loading="lazy" decoding="async" class="mz-fig" src="img/leads.webp" width="772" height="372" alt="العملاء المحتملون داخل البرنامج: بحث بالاسم أو الهاتف، وأزرار إضافة عميل محتمل وتم تحويلهم والكل، وجدول فيه الاسم والموضوع والمصدر والمتابعة القادمة والحالة وأزرار تعديل وتحويل لموكل."/><p class="mz-cap">من داخل البرنامج: العملاء المحتملون.</p><div class="mz-video" data-src="videos/v29-leads.mp4" data-title="العملاء المحتملون" role="button" tabindex="0" aria-expanded="false"><span class="mz-vthumb"><img class="mz-vposter" src="img/p29.webp" loading="lazy" decoding="async" alt="شاشة العملاء المحتملين: جدول بالاسم والموضوع والمصدر والمتابعة القادمة والحالة."/><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">0:54</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></section><section class="mz-sec"><p class="mz-eyebrow">الموكلين</p><h2 class="mz-h2">دليل الموكلين والتوكيلات.</h2><p class="mz-body">لكل موكل بياناته ورقم توكيله وتاريخه وبند التوكيل. تفتح الملف تلاقي الموكل والخصم والمحكمة من غير ما تدور.</p><img loading="lazy" decoding="async" class="mz-fig" src="img/clients.webp" width="2560" height="1440" alt="دليل الموكلين داخل البرنامج: جدول بأسماء الموكلين وأرقام التوكيلات."/><p class="mz-cap">من داخل البرنامج: دليل الموكلين وسندات الوكالة.</p><div class="mz-video" data-src="videos/v30-clients.mp4" data-title="الموكلون والتوكيلات" role="button" tabindex="0" aria-expanded="false"><span class="mz-vthumb"><img class="mz-vposter" src="img/p30.webp" loading="lazy" decoding="async" alt="شاشة دليل الموكلين: جدول بأسماء الموكلين وأرقام التوكيلات وتواريخ تجديدها وحالة التوكيل."/><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">0:54</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></section><section class="mz-sec"><p class="mz-eyebrow">الملفات</p><h2 class="mz-h2">ملف واحد لكل قضية.</h2><p class="mz-body">رقم الملف والسنة والمحكمة والموكل والخصم والمواعيد، كله في ملف واحد. مفيش ملفين لنفس القضية، ومفيش ورقة برّه الملف.</p><img loading="lazy" decoding="async" class="mz-fig" src="img/files.webp" width="2560" height="1440" alt="سجل ملفات الموكلين داخل البرنامج: بحث في الملفات وجدول فيه رقم الملف والجهة والمحكمة والموكل والموعد القادم."/><p class="mz-cap">من داخل البرنامج: سجل ملفات الموكلين.</p><div class="mz-video" data-src="videos/v31-files.mp4" data-title="إدارة ملفات الموكلين" role="button" tabindex="0" aria-expanded="false"><span class="mz-vthumb"><img class="mz-vposter" src="img/p31.webp" loading="lazy" decoding="async" alt="شاشة إدارة ملفات الموكلين: بحث وسجل ملفات."/><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">0:57</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></section><section class="mz-sec"><p class="mz-eyebrow">المواعيد</p><h2 class="mz-h2">المواعيد الجاية قدامك على طول.</h2><p class="mz-body">رول الجلسات بيجمع مواعيدك مرتبة بالتاريخ، كل موعد بمحكمته ودائرته ورقم قضيته وموكله وآخر إجراء فيه، وتقدر تشوف جلسات اليوم أو الأسبوع أو الشهر.</p><img loading="lazy" decoding="async" class="mz-fig" src="img/appointments.webp" width="2560" height="1440" alt="رول الجلسات والأجندة القضائية داخل البرنامج: جدول بالتاريخ والمحكمة ورقم القضية والموكل وآخر إجراء."/><p class="mz-cap">من داخل البرنامج: رول الجلسات والأجندة.</p><div class="mz-video" data-src="videos/v32-hearings.mp4" data-title="رول الجلسات والأجندة" role="button" tabindex="0" aria-expanded="false"><span class="mz-vthumb"><img class="mz-vposter" src="img/p32.webp" loading="lazy" decoding="async" alt="شاشة رول الجلسات: تبويبات جلسات اليوم وجلسات الأسبوع، وجدول فيه رقم القضية والمحكمة والدائرة والموكل وتاريخ الموعد القادم وآخر إجراء."/><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">0:44</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></section><section class="mz-sec"><p class="mz-eyebrow">الأتعاب</p><h2 class="mz-h2">الأتعاب محسوبة، مش متخمّنة.</h2><p class="mz-body">المتفق والمتحصل والمتبقي على كل موكل في شاشة واحدة. تبحث برقم الملف أو باسم الموكل وتشوف حالته المالية.</p><img loading="lazy" decoding="async" class="mz-fig" src="img/fees.webp" width="2560" height="1440" alt="الأتعاب والحسابات المالية داخل البرنامج: المتفق والمتحصل والمتبقي على كل موكل."/><p class="mz-cap">من داخل البرنامج: الأتعاب والحسابات المالية.</p><div class="mz-video" data-src="videos/v33-fees.mp4" data-title="الأتعاب والحسابات" role="button" tabindex="0" aria-expanded="false"><span class="mz-vthumb"><img class="mz-vposter" src="img/p33.webp" loading="lazy" decoding="async" alt="شاشة الأتعاب والحسابات: مربعات إجمالي الأتعاب المتفق عليها والمتحصل والمتبقي والمصروفات، وجدول بالأتعاب والمسدد والمتبقي لكل موكل."/><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">0:54</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></section><section class="mz-sec"><p class="mz-eyebrow">المهام الإدارية</p><h2 class="mz-h2">كل مهمة ليها مسؤول وميعاد.</h2><p class="mz-body">بتضيف المهمة بعنوانها، وتربطها بملف القضية لو ليها ملف، وتحدد لها تاريخ استحقاق وأولوية والمسؤول عنها. وتفلتر القايمة على النشطة أو المتأخرة أو المكتملة، وتعلّم المهمة خلصت من نفس القايمة.</p><img loading="lazy" decoding="async" class="mz-fig" src="img/tasks.webp" width="1530" height="780" alt="المهام الإدارية داخل البرنامج: عنوان «المهام الإدارية الخاصة بـ (أحمد حسن)» وبحث في المهام وزر إضافة مهمة، وفلاتر النشطة والمتأخرة والمكتملة والكل، وقايمة مهام فيها عنوان المهمة وشارة مهمة متأخرة أو مهمة عادية والأولوية وتاريخ الاستحقاق ورقم الملف المرتبط وتاريخ الإنشاء والمسؤول عنها."/><p class="mz-cap">من داخل البرنامج: المهام الإدارية.</p><div class="mz-video" data-src="videos/v28-tasks.mp4" data-title="المهام الإدارية" role="button" tabindex="0" aria-expanded="false"><span class="mz-vthumb"><img class="mz-vposter" src="img/p28.webp" loading="lazy" decoding="async" alt="شاشة المهام الإدارية: قايمة المهام مع فلاتر النشطة والمتأخرة والمكتملة والكل، وصف مهمة محدد بإطار، وتحته شريط بعنوان كل المهام."/><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">0:48</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></section></div><section class="mz-sec" id="install"><p class="mz-eyebrow">التسطيب</p><h2 class="mz-h2">ثلاث خطوات على الويندوز.</h2><ol class="mz-steps"><li><span class="mz-step-n">1</span><span class="mz-step-t">التحميل هيرجع قريب</span></li><li><span class="mz-step-n">2</span><span class="mz-step-t">فك الضغط</span><span class="mz-step-b">افتح المجلد اللي نزل، وفك ضغط الملف اللي جوّه.</span></li><li><span class="mz-step-n">3</span><span class="mz-step-t">افتح البرنامج واعمل مكتبك</span><span class="mz-step-b">افتح البرنامج بالنقر المزدوج على أيقونته اللي جوّه المجلد، وبعدها اعمل حساب المكتب: اسم المكتب واسمك وكلمة السر.</span></li></ol></section><section class="mz-sec" id="office-data"><p class="mz-eyebrow">الواجهة والإعداد أول مرة</p><h2 class="mz-h2">أول تشغيل بتعمل حساب المكتب، وبعدها الواجهة كلها قدامك.</h2><p class="mz-body">أول ما تفتح البرنامج بتلاقي شاشة إعداد النظام: اسم المكتب واسم المستخدم وكلمة السر. بعدها المصادقة بخطوتين بمسح رمز QR بتطبيق المصادقة، ومفتاح استرجاع بتحفظه في مكان آمن، وشعار المكتب اللي بيظهر في ترويسة المطبوعات. وبعد الدخول تفتح القائمة الجانبية بأقسام المكتب، وفي الشريط العلوي الإعدادات وقفل الشاشة وتغيير السمة وملء الشاشة وجرس التنبيهات.</p><img loading="lazy" decoding="async" class="mz-fig" src="img/office-data.webp" width="764" height="466" alt="بيانات المكتب داخل البرنامج: اسم المكتب والعنوان وأرقام الهاتف والبريد الإلكتروني ورقم القيد بالنقابة واسم المحامي الأول."/><p class="mz-cap">من داخل البرنامج: إعداد النظام أول مرة.</p><div class="mz-video" data-src="videos/v36-office.mp4" data-title="الواجهة والإعداد أول مرة" role="button" tabindex="0" aria-expanded="false"><span class="mz-vthumb"><img class="mz-vposter" src="img/p36.webp" loading="lazy" decoding="async" alt="الواجهة والإعداد أول مرة: شاشة إعداد النظام والقايمة الجانبية والشريط العلوي."/><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">2:04</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></section><section class="mz-sec" id="settings-security"><p class="mz-eyebrow">الإعدادات والأمان</p><h2 class="mz-h2">الإعدادات في مكان واحد، وكل تغيير حسّاس بكلمة سر المالك.</h2><p class="mz-body">أيقونة الإعدادات في الشريط العلوي بتفتح مكان واحد لكل شيء: تشفير الاتصال HTTPS، والمظهر بثلاث سمات (كلاسيكي أو داكن أو فاتح)، وبقية الإعدادات: القوائم والصلاحيات وتغيير كلمة سر المالك ونسخ البيانات وإدارة الخادم والشبكة. تغيير كلمة سر المالك أو إغلاق البرنامج بيطلب كلمة السر، وقفل الشاشة بيخرج من آخر قائمة من غير أي سؤال.</p><img loading="lazy" decoding="async" class="mz-fig" src="img/security.webp" width="1280" height="720" alt="الإعدادات داخل البرنامج: بطاقة تشفير الاتصال HTTPS، وبطاقة الصوت والتنبيهات، وبطاقة المظهر بسماته الثلاث."/><p class="mz-cap">من داخل البرنامج: الإعدادات والأمان.</p><div class="mz-video" data-src="videos/v37-settings.mp4" data-title="الإعدادات والأمان" role="button" tabindex="0" aria-expanded="false"><span class="mz-vthumb"><img class="mz-vposter" src="img/p37.webp" loading="lazy" decoding="async" alt="الإعدادات والأمان: مكان الإعدادات وكلمة سر المالك وتشفير الاتصال والمظهر."/><span class="mz-play" aria-hidden="true"></span><span class="mz-vdur">1:40</span><button class="mz-vexpand" type="button" aria-label="تكبير الفيديو"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></section><!-- بلوك التحميل مخفي مؤقتاً لحد ما حزمة 2.5.49 تطلع؛ رجّعه بشيل display:none --><section class="mz-final" id="download" style="display:none"><h2 class="mz-h2 mz-h2-inv">نزّل نسخة الويندوز.</h2><p class="mz-body mz-body-inv">ملف واحد. البرنامج بيفتح فاضي، وأنت اللي بتعمل مكتبك من الأول.</p><p class="mz-fine">النسخة الجديدة قيد التحديث</p><p class="mz-fine mz-fine-inv">ويندوز 10 و11، 64 بت</p></section><p class="mz-close">آخر تحديث للصفحة: 14 ديسمبر 2026.</p></main><div class="mz-vlb" id="mz-vlb" role="dialog" aria-modal="true" aria-label="مشغل الفيديو" hidden><button class="mz-vlb-close" type="button" aria-label="إغلاق">&#215;</button><video class="mz-vlb-video" id="mz-vlb-video" controls playsinline webkit-playsinline preload="none"></video></div><div class="mz-lb" id="mz-lb" role="dialog" aria-modal="true" aria-label="صورة من البرنامج" hidden><button class="mz-lb-close" type="button" aria-label="إغلاق الصورة">&times;</button><img class="mz-lb-img" alt=""/></div>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0Z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0Z"/><path d="M8 21h8"/>
+      </svg>
+      ميزان
+    </a>
+    <nav class="nav">
+      <a href="#problem">المشكلة</a>
+      <a href="#features">المميزات</a>
+      <a href="#videos">الفيديوهات</a>
+      <a href="#install">التسطيب</a>
+      <a href="#price">السعر</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-ghost btn-sm" href="#videos">شاهد البرنامج</a>
+      <a class="btn btn-primary btn-sm" href="https://wa.me/201016530040?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%B3%D8%B9%D8%B1+%D9%85%D9%8A%D8%B2%D8%A7%D9%86+%D9%84%D9%85%D9%83%D8%AA%D8%A8%D9%8A"><span>اطلب عرض سعر</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16v11H4z"/><path d="M2 20h20"/></svg>
+            برنامج ويندوز لمكاتب المحاماة
+          </span>
+          <h1>ملفات المكتب كلها في نظام واحد، <em>ولا ورقة خارج الملف</em>.</h1>
+          <p class="lede">ميزان يجمع ملفات القضايا والموكلين والجلسات والأتعاب والمهام في برنامج واحد على جهاز المكتب. تفتحه في الصباح لتجد يومك أمامك، وتغلقه وأنت تعرف موقف كل ملف.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="https://wa.me/201016530040?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%B3%D8%B9%D8%B1+%D9%85%D9%8A%D8%B2%D8%A7%D9%86+%D9%84%D9%85%D9%83%D8%AA%D8%A8%D9%8A">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+              اطلب عرض سعر
+            </a>
+            <a class="btn btn-ghost" href="#videos">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5Z"/></svg>
+              شاهد البرنامج يعمل
+            </a>
+            <!-- زر التحميل: مؤقتًا مخفي لحد ما الحزمة (2.5.50) ترفع على المستودع.
+                 لما ترفع: شيل style="display:none" و aria-hidden بس، واللينك تحت جاهز.
+                 ملاحظة: النسخة دي مؤقتة بلا مفاتيح توقيع، وبترجع تتشال لما الحزمة الموقّعة تطلع. -->
+            <a class="btn btn-accent" id="downloadBtn" href="Mizan-Windows-2.5.50.zip" style="display:none" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+              نزّل نسخة ويندوز
+            </a>
+          </div>
+          <div class="hero-facts">
+            <span><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> ويندوز ١٠ و ١١ · ٦٤ بت</span>
+            <span><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> واجهة عربية بالكامل</span>
+            <span><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> بيانات المكتب على جهازك</span>
+          </div>
+        </div>
+        <div class="shot">
+          <div class="shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="shot-label">لوحة المتابعة العامة</span></div>
+          <img src="img/dashboard.webp" width="2560" height="1440" alt="لوحة المتابعة العامة داخل برنامج ميزان">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROBLEM ================= -->
+  <section class="section alt" id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">المشكلة</div>
+        <h2>شغل المكتب لا ينقصه مجهود، ينقصه نظام.</h2>
+        <p>في معظم المكاتب الملف موجود، لكنه ليس في مكان واحد: ملف ورقي في الدولاب، وجدول للأتعاب، وأجندة للجلسات، ومتابعات على واتساب. النتيجة أن المعلومة موجودة، لكن أحدًا لا بد أن يبحث عنها.</p>
+      </div>
+      <div class="problem-grid">
+        <div class="prob">
+          <div class="prob-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h5l2 3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg></div>
+          <div>
+            <h3>القضية لها أكثر من ملف</h3>
+            <p>ملف على الورق، وصور على الهاتف، ومستندات على الحاسوب. تبحث عن آخر إجراء فتجد نفسك تجمع الملف من ثلاثة أماكن.</p>
+          </div>
+        </div>
+        <div class="prob">
+          <div class="prob-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v4M17 3v4"/><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 14h4"/></svg></div>
+          <div>
+            <h3>جلسة تفوت دون قرار</h3>
+            <p>المواعيد متفرقة بين أجندة المكتب وأجندة المحامي، وجلسة تمر دون أن يسجل أحد نتيجتها.</p>
+          </div>
+        </div>
+        <div class="prob">
+          <div class="prob-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M6 7h12"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></div>
+          <div>
+            <h3>الأتعاب بالتقدير</h3>
+            <p>المتفق والمتحصل والمتبقي لكل موكل ليست في شاشة واحدة، فالمتابعة المالية تحتاج مراجعة ورقية كل شهر.</p>
+          </div>
+        </div>
+        <div class="prob">
+          <div class="prob-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+          <div>
+            <h3>المتابعة في ذاكرة شخص واحد</h3>
+            <p>من كلّم العميل المحتمل آخر مرة، ومن المسؤول عن المهمة، ومتى الموعد القادم: معلومات في ذاكرة شخص واحد.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">المميزات</div>
+        <h2>كل قسم من أقسام المكتب في شاشته.</h2>
+        <p>الشاشات التالية من داخل البرنامج نفسه، وليست رسومات. كل قسم يعمل وحده، وكلها متصلة ببعضها: الموكل له ملفات، والملف له جلسات ومهام وأتعاب.</p>
+      </div>
+      <div class="slider" id="featSlider" role="region" aria-roledescription="carousel" aria-label="شاشات البرنامج">
+        <div class="slides">
+          <article class="fslide is-active" aria-hidden="false">
+            <div class="fslide-shot"><img src="img/files.webp" width="2560" height="1440" alt="سجل ملفات الموكلين داخل ميزان"></div>
+            <div class="fslide-body">
+              <h3>ملفات القضايا</h3>
+              <p>رقم الملف والسنة والمحكمة والموكل والخصم والموعد القادم في سطر واحد، مع بحث وأرشيف وخط سير لكل ملف.</p>
+            </div>
+          </article>
+          <article class="fslide" aria-hidden="true">
+            <div class="fslide-shot"><img src="img/clients.webp" width="2560" height="1440" alt="دليل الموكلين والتوكيلات داخل ميزان"></div>
+            <div class="fslide-body">
+              <h3>الموكلون والتوكيلات</h3>
+              <p>دليل واحد للموكلين، فيه رقم التوكيل وتاريخه وبند الوكالة والخصم والمحكمة، دون البحث في الأوراق.</p>
+            </div>
+          </article>
+          <article class="fslide" aria-hidden="true">
+            <div class="fslide-shot"><img src="img/appointments.webp" width="2560" height="1440" alt="رول الجلسات والأجندة داخل ميزان"></div>
+            <div class="fslide-body">
+              <h3>رول الجلسات والأجندة</h3>
+              <p>مواعيد مرتبة بالتاريخ، كل موعد بمحكمته ودائرته ورقم قضيته وآخر إجراء، مع جلسات اليوم والأسبوع والشهر.</p>
+            </div>
+          </article>
+          <article class="fslide" aria-hidden="true">
+            <div class="fslide-shot"><img src="img/fees.webp" width="2560" height="1440" alt="الأتعاب والحسابات المالية داخل ميزان"></div>
+            <div class="fslide-body">
+              <h3>الأتعاب والحسابات</h3>
+              <p>المتفق والمتحصل والمتبقي لكل موكل في شاشة واحدة، وكشف حساب للمكتب كله يوضح الصورة المالية في لمحة.</p>
+            </div>
+          </article>
+          <article class="fslide" aria-hidden="true">
+            <div class="fslide-shot"><img src="img/tasks.webp" width="1530" height="780" alt="المهام الإدارية داخل ميزان"></div>
+            <div class="fslide-body">
+              <h3>المهام الإدارية</h3>
+              <p>كل مهمة بعنوانها ومسؤولها وموعدها وأوليتها، مرتبطة بملف القضية، مع تصفية للنشط والمتأخر والمكتمل.</p>
+            </div>
+          </article>
+          <article class="fslide" aria-hidden="true">
+            <div class="fslide-shot"><img src="img/leads.webp" width="772" height="372" alt="العملاء المحتملون داخل ميزان"></div>
+            <div class="fslide-body">
+              <h3>العملاء المحتملون</h3>
+              <p>تسجيل الاسم والهاتف والمصدر والحالة وموعد المتابعة القادمة، وتحويل العميل إلى موكل بعد التعاقد بضغطة واحدة.</p>
+            </div>
+          </article>
+        </div>
+        <div class="slider-ctrl">
+          <button class="sbtn" type="button" data-dir="-1" aria-label="الشاشة السابقة">
+            <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <div class="sdots" role="group" aria-label="اختيار الشاشة">
+            <button class="sdot is-on" type="button" data-goto="0" aria-label="الشاشة 1"></button>
+            <button class="sdot" type="button" data-goto="1" aria-label="الشاشة 2"></button>
+            <button class="sdot" type="button" data-goto="2" aria-label="الشاشة 3"></button>
+            <button class="sdot" type="button" data-goto="3" aria-label="الشاشة 4"></button>
+            <button class="sdot" type="button" data-goto="4" aria-label="الشاشة 5"></button>
+            <button class="sdot" type="button" data-goto="5" aria-label="الشاشة 6"></button>
+          </div>
+          <button class="sbtn" type="button" data-dir="1" aria-label="الشاشة التالية">
+            <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+          <span class="slider-count" aria-hidden="true">1 / 6</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIDEOS ================= -->
+  <section class="section alt" id="videos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">الفيديوهات</div>
+        <h2>شاهد البرنامج قبل تثبيته.</h2>
+        <p>جولة مسجلة من داخل البرنامج، بلا موسيقى ولا مونتاج: الشاشة كما هي، وشرح لكل قسم.</p>
+      </div>
+      <div class="video-grid">
+        <div class="player">
+          <video controls preload="none" poster="img/p34.webp" playsinline>
+            <source src="videos/v34-dashboard.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+          <div class="player-cap">
+            <strong>لوحة المتابعة العامة</strong>
+            <span>تفتح البرنامج في الصباح لتجد التقرير العام للمكتب: جلسات انقضت دون قرار، وموكلون بياناتهم ناقصة، وبنود تستوجب إجراء عاجل.</span>
+          </div>
+        </div>
+        <div>
+          <div class="chapters">
+            <div class="chap"><img src="img/files.webp" width="2560" height="1440" alt=""><div class="t">ملفات القضايا</div><div class="d">0:57</div></div>
+            <div class="chap"><img src="img/appointments.webp" width="2560" height="1440" alt=""><div class="t">رول الجلسات</div><div class="d">0:57</div></div>
+            <div class="chap"><img src="img/clients.webp" width="2560" height="1440" alt=""><div class="t">الموكلون والتوكيلات</div><div class="d">0:54</div></div>
+            <div class="chap"><img src="img/fees.webp" width="2560" height="1440" alt=""><div class="t">الأتعاب والحسابات</div><div class="d">0:44</div></div>
+            <div class="chap"><img src="img/leads.webp" width="772" height="372" alt=""><div class="t">العملاء المحتملون</div><div class="d">0:54</div></div>
+            <div class="chap"><img src="img/tasks.webp" width="1530" height="780" alt=""><div class="t">المهام الإدارية</div><div class="d">0:48</div></div>
+            <div class="chap"><img src="img/security.webp" width="1280" height="720" alt=""><div class="t">الإعدادات والأمان</div><div class="d">1:40</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSTALL ================= -->
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">التسطيب</div>
+        <h2>ثلاث خطوات على الويندوز.</h2>
+        <p>ملف واحد يُنزّل على جهاز المكتب. لا سيرفر خارجي ولا حساب على الإنترنت، والبرنامج يفتح فارغًا وأنت من ينشئ مكتبه من البداية.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">١</div>
+          <h3>نزّل نسخة ويندوز</h3>
+          <p>ملف واحد بحجم مناسب، يُنزّل مباشرة دون تسجيل أو حساب.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">٢</div>
+          <h3>فك الضغط</h3>
+          <p>افتح المجلد الذي نزل، وفك ضغط الملف الذي بداخله في المكان الذي تختاره على الجهاز.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">٣</div>
+          <h3>افتح البرنامج وأنشئ مكتبك</h3>
+          <p>افتح البرنامج بالنقر المزدوج، ثم أنشئ حساب المكتب: اسم المكتب واسمك وكلمة السر.</p>
+        </div>
+      </div>
+      <div class="install-extra">
+        <div>
+          <h3 style="font-size:20px">أول تشغيل: إعداد المكتب والأمان</h3>
+          <p style="color:var(--muted);margin-top:10px">شاشة الإعداد تظهر مرة واحدة، وبعدها المكتب كله أمامك:</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> حساب المكتب: اسم المكتب واسم المستخدم وكلمة السر.</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> مصادقة بخطوتين بمسح رمز QR بتطبيق المصادقة، ومفتاح استرجاع يُحفظ في مكان آمن.</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> شعار المكتب في ترويسة المطبوعات، وقفل شاشة سريع، ونسخة احتياطية للبيانات.</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> يمكن توصيل بقية أجهزة المكتب على شبكة داخلية، والبيانات تبقى على جهاز واحد.</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="img/setup-crop.webp" width="1357" height="1311" alt="شاشة إعداد النظام أول مرة في ميزان" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICE ================= -->
+  <section class="section alt" id="price">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">السعر</div>
+        <h2>سعر واحد للمكتب، بلا مفاجآت.</h2>
+        <p>الاشتراك يغطي البرنامج بكل أقسامه. تجربه ١٤ يومًا كاملة قبل أي دفع، ثم تقرر على مهل.</p>
+      </div>
+      <div class="price-grid">
+        <div class="plan">
+          <span class="plan-tag">تجربة ١٤ يوم</span>
+          <h3>اشتراك المكتب</h3>
+          <p class="plan-sub">البرنامج كامل: ملفات، موكلون، جلسات، أتعاب، مهام، تقارير، أرشيف.</p>
+          <div class="price-line">
+            <span class="big">السعر حسب حجم المكتب</span>
+            <span class="note">اطلب عرض سعر ونرسله لك مكتوبًا.</span>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> ملفات القضايا والأرشيف</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> دليل الموكلين والتوكيلات</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> رول الجلسات والأجندة</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> الأتعاب والحسابات المالية</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> المهام الإدارية</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> العملاء المحتملون</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> تقارير المكتب ولوحة المتابعة</li>
+            <li><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> تحديثات البرنامج</li>
+          </ul>
+          <a class="btn btn-primary" href="https://wa.me/201016530040?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%B3%D8%B9%D8%B1+%D9%85%D9%8A%D8%B2%D8%A7%D9%86+%D9%84%D9%85%D9%83%D8%AA%D8%A8%D9%8A">اطلب عرض سعر</a>
+        </div>
+        <div class="price-side">
+          <div class="side-card tint">
+            <h4>١٤ يوم قبل أي دفع</h4>
+            <p>تنزّل البرنامج وتجربه على شغل المكتب الحقيقي. البيانات التي تدخلها في التجربة تبقى عندك بعد ذلك.</p>
+          </div>
+          <div class="side-card">
+            <h4>البيانات على جهازك</h4>
+            <p>البرنامج يعمل على جهاز المكتب، والبيانات ليست مرفوعة على سيرفر خارجي. النسخة الاحتياطية بضغطة، والملف في يدك.</p>
+          </div>
+          <div class="side-card">
+            <h4>عربي بالكامل</h4>
+            <p>الواجهة والمطبوعات بالعربي من البداية: رول الجلسات، وكشف الحساب، وترويسة المكتب بشعاره.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRIAL ================= -->
+  <section class="section" id="trial">
+    <div class="wrap">
+      <div class="trial">
+        <div>
+          <h2>جرّب ميزان ١٤ يومًا على ملفات مكتبك.</h2>
+          <p>ابدأ بملفين أو ثلاثة من ملفاتك الحقيقية. إن وجدت المكتب أوضح، أكمل. وإن لم يناسبك، فبياناتك تبقى معك.</p>
+          <a class="btn btn-accent" href="https://wa.me/201016530040" style="margin-top:24px">اطلب تجربة ١٤ يوم</a>
+          <!-- زر التحميل (التجربة): مؤقتًا مخفي لحد ما الحزمة ترفع. شيل display:none بس لما ترفع. -->
+          <a class="btn btn-ghost" id="downloadBtnTrial" href="Mizan-Windows-2.5.50.zip" style="display:none;margin-top:12px" aria-hidden="true">نزّل نسخة ويندوز</a>
+        </div>
+        <div class="trial-steps">
+          <div><b>١</b> نزّل نسخة الويندوز</div>
+          <div><b>٢</b> أنشئ حساب المكتب في دقيقتين</div>
+          <div><b>٣</b> أدخل أول ملف قضية</div>
+          <div><b>٤</b> راجع الجلسات والأتعاب في مكان واحد</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <div class="kicker">تواصل</div>
+          <h2 style="font-size:clamp(24px,2.6vw,32px)">تريد أن ترى ميزان على ملفات مكتبك؟</h2>
+          <p style="color:var(--muted);margin-top:14px">أرسل لنا على واتساب واذكر حجم المكتب وعدد المستخدمين، ونرسل لك عرض السعر وخطوات التسطيب مكتوبة.</p>
+          <div class="contact-actions">
+            <a class="btn btn-accent" href="https://wa.me/201016530040">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+              واتساب
+            </a>
+            <a class="btn btn-ghost" href="tel:+201016530040">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>
+              اتصل
+            </a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <a class="row row-link" href="https://wa.me/201016530040">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+            <div><div class="lbl">واتساب</div><div class="val">افتح المحادثة</div></div>
+          </a>
+          <a class="row row-link" href="tel:+201016530040">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>
+            <div><div class="lbl">تليفون</div><div class="val">اتصل الآن</div></div>
+          </a>
+          <div class="row">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>
+            <div><div class="lbl">الدعم والتسطيب والترخيص</div><div class="val">على واتساب</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0Z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0Z"/><path d="M8 21h8"/>
+      </svg>
+      ميزان
+    </div>
+    <div class="foot-links">
+      <a href="#features">المميزات</a>
+      <a href="#videos">الفيديوهات</a>
+      <a href="#install">التسطيب</a>
+      <a href="#price">السعر</a>
+      <a href="#contact">تواصل</a>
+    </div>
+    <div>برنامج مكتب المحاماة · ويندوز ١٠ و ١١ · ٦٤ بت</div>
+  </div>
+</footer>
+
 <script>
-(function () {
-  var cards = document.querySelectorAll('.mz-video[data-src]');
-  var modal = document.getElementById('mz-vlb');
-  var mv = document.getElementById('mz-vlb-video');
-  var closeBtn = modal ? modal.querySelector('.mz-vlb-close') : null;
-  var lastFocus = null;
+(function(){
+  var root=document.getElementById('featSlider');
+  if(!root) return;
+  var slides=[].slice.call(root.querySelectorAll('.fslide'));
+  var dots=[].slice.call(root.querySelectorAll('.sdot'));
+  var count=root.querySelector('.slider-count');
+  var i=0, timer=null, stopped=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function posterOf(card) {
-    var img = card.querySelector('img.mz-vposter');
-    return img ? (img.currentSrc || img.src || '') : '';
-  }
-
-  function playInCard(card) {
-    var playing = card.querySelector('video');
-    if (playing) { try { playing.play(); } catch (e) {} return; }
-    var thumb = card.querySelector('.mz-vthumb');
-    var src = card.getAttribute('data-src');
-    if (!thumb || !src) { return; }
-    var v = document.createElement('video');
-    v.className = 'mz-vframe';
-    v.src = src;
-    v.poster = posterOf(card);
-    v.controls = true;
-    v.autoplay = true;
-    v.preload = 'metadata';
-    v.setAttribute('playsinline', '');
-    v.setAttribute('webkit-playsinline', '');
-    v.setAttribute('aria-label', card.getAttribute('data-title') || 'فيديو');
-    thumb.appendChild(v);
-    card.classList.add('is-playing');
-    card.setAttribute('aria-expanded', 'true');
-    var p = v.play();
-    if (p && p.catch) { p.catch(function () {}); }
-  }
-
-  function openModal(card) {
-    if (!modal || !mv) { return; }
-    var src = card.getAttribute('data-src');
-    if (!src) { return; }
-    lastFocus = card;
-    mv.poster = posterOf(card);
-    mv.src = src;
-    modal.hidden = false;
-    document.body.classList.add('mz-vlb-open');
-    if (closeBtn) { closeBtn.focus(); }
-    var p = mv.play();
-    if (p && p.catch) { p.catch(function () {}); }
-  }
-
-  function closeModal() {
-    if (!modal || !mv) { return; }
-    try { mv.pause(); } catch (e) {}
-    mv.removeAttribute('src');
-    mv.poster = '';
-    try { mv.load(); } catch (e) {}
-    modal.hidden = true;
-    document.body.classList.remove('mz-vlb-open');
-    if (lastFocus) { lastFocus.focus(); }
-  }
-
-  Array.prototype.forEach.call(cards, function (card) {
-    card.addEventListener('click', function (event) {
-      var btn = event.target.closest ? event.target.closest('.mz-vexpand') : null;
-      if (btn) { event.preventDefault(); event.stopPropagation(); openModal(card); return; }
-      playInCard(card);
+  function show(n){
+    i=((n%slides.length)+slides.length)%slides.length;
+    slides.forEach(function(s,k){
+      var on=(k===i);
+      s.classList.toggle('is-active',on);
+      s.setAttribute('aria-hidden',on?'false':'true');
     });
-    card.addEventListener('keydown', function (event) {
-      if (event.target !== card) { return; }
-      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); playInCard(card); }
+    dots.forEach(function(d,k){
+      d.classList.toggle('is-on',k===i);
+      d.setAttribute('aria-current',k===i?'true':'false');
+    });
+    if(count) count.textContent=(i+1)+' / '+slides.length;
+  }
+  function clearTimer(){ if(timer){ clearInterval(timer); timer=null; } }
+  function stop(){ stopped=true; clearTimer(); }
+  function start(){
+    clearTimer();
+    if(stopped||reduce) return;
+    timer=setInterval(function(){ show(i+1); },5000);
+  }
+  root.addEventListener('pointerdown',stop,{passive:true});
+  root.addEventListener('touchstart',stop,{passive:true});
+  root.addEventListener('focusin',stop);
+  root.addEventListener('mouseenter',function(){ clearTimer(); });
+  root.addEventListener('mouseleave',function(){ if(!stopped) start(); });
+  root.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){ stop(); show(i+1); }
+    if(e.key==='ArrowRight'){ stop(); show(i-1); }
+  });
+  [].slice.call(root.querySelectorAll('[data-dir]')).forEach(function(b){
+    b.addEventListener('click',function(){
+      stop();
+      show(i+parseInt(b.getAttribute('data-dir'),10));
     });
   });
-
-  if (modal && closeBtn && mv) {
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', function (event) { if (event.target === modal) { closeModal(); } });
-    document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !modal.hidden) { closeModal(); } });
-  }
-})();
-</script>
-
-<script>(function () {
-  var lb = document.getElementById('mz-lb');
-  if (!lb) { return; }
-  var lbImg = lb.querySelector('.mz-lb-img');
-  var closeBtn = lb.querySelector('.mz-lb-close');
-  var shots = document.querySelectorAll('img.mz-hero-shot, img.mz-fig');
-  var lastFocus = null;
-  var MAX = 4;
-  var s = 1, x = 0, y = 0;
-  var pts = new Map();
-  var gesture = null;
-  var moved = false;
-  var lastTap = 0;
-
-  function apply() {
-    lbImg.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
-    lbImg.classList.toggle('is-zoomed', s > 1.001);
-  }
-
-  function limits() {
-    var box = lb.getBoundingClientRect();
-    var w = lbImg.offsetWidth * s;
-    var h = lbImg.offsetHeight * s;
-    return {
-      x: Math.max(0, (w - box.width) / 2 + 8),
-      y: Math.max(0, (h - box.height) / 2 + 8)
-    };
-  }
-
-  function clamp() {
-    var lim = limits();
-    if (x > lim.x) { x = lim.x; }
-    if (x < -lim.x) { x = -lim.x; }
-    if (y > lim.y) { y = lim.y; }
-    if (y < -lim.y) { y = -lim.y; }
-  }
-
-  function reset() { s = 1; x = 0; y = 0; apply(); }
-
-  function zoomAt(px, py, target) {
-    var box = lb.getBoundingClientRect();
-    var cx = box.width / 2, cy = box.height / 2;
-    var k = target / s;
-    x = (x - (px - cx)) * k + (px - cx);
-    y = (y - (py - cy)) * k + (py - cy);
-    s = target;
-    clamp();
-    apply();
-  }
-
-  function dist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
-
-  function open(img) {
-    lastFocus = img;
-    lbImg.src = img.currentSrc || img.src;
-    lbImg.alt = img.alt || '';
-    reset();
-    lb.hidden = false;
-    document.body.classList.add('mz-lb-open');
-    closeBtn.focus();
-  }
-
-  function close() {
-    lb.hidden = true;
-    lbImg.removeAttribute('src');
-    lbImg.style.transform = '';
-    lbImg.classList.remove('is-zoomed');
-    document.body.classList.remove('mz-lb-open');
-    if (lastFocus) { lastFocus.focus(); }
-  }
-
-  lb.addEventListener('pointerdown', function (e) {
-    if (e.target === closeBtn || closeBtn.contains(e.target)) { return; }
-    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (lb.setPointerCapture) { try { lb.setPointerCapture(e.pointerId); } catch (err) {} }
-    if (pts.size === 1) {
-      moved = false;
-      gesture = { mode: 'pan', x0: e.clientX, y0: e.clientY, s0: s, x: x, y: y };
-    } else if (pts.size === 2) {
-      var p = Array.from(pts.values());
-      gesture = {
-        mode: 'pinch', d0: dist(p[0], p[1]) || 1, s0: s, x: x, y: y,
-        mx: (p[0].x + p[1].x) / 2, my: (p[0].y + p[1].y) / 2
-      };
-    }
+  dots.forEach(function(d,k){
+    d.addEventListener('click',function(){ stop(); show(k); });
   });
-
-  lb.addEventListener('pointermove', function (e) {
-    if (!pts.has(e.pointerId) || !gesture) { return; }
-    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    var p = Array.from(pts.values());
-    if (gesture.mode === 'pinch' && p.length >= 2) {
-      var d = dist(p[0], p[1]) || 1;
-      var mx = (p[0].x + p[1].x) / 2, my = (p[0].y + p[1].y) / 2;
-      var next = Math.min(MAX, Math.max(1, gesture.s0 * d / gesture.d0));
-      var k = next / gesture.s0;
-      x = gesture.x * k + (mx - gesture.mx);
-      y = gesture.y * k + (my - gesture.my);
-      s = next;
-      moved = true;
-      clamp();
-      apply();
-    } else if (gesture.mode === 'pan') {
-      var dx = e.clientX - gesture.x0, dy = e.clientY - gesture.y0;
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) { moved = true; }
-      if (s > 1.001) {
-        x = gesture.x + dx;
-        y = gesture.y + dy;
-        clamp();
-        apply();
-      }
-    }
-    if (moved && e.cancelable) { e.preventDefault(); }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ clearTimer(); } else { start(); }
   });
+  show(0); start();
+})();
 
-  function endPointer(e) {
-    pts.delete(e.pointerId);
-    if (pts.size === 0) {
-      gesture = null;
-    } else if (pts.size === 1) {
-      var p = Array.from(pts.values())[0];
-      gesture = { mode: 'pan', x0: p.x, y0: p.y, s0: s, x: x, y: y };
-    }
-  }
-  lb.addEventListener('pointerup', endPointer);
-  lb.addEventListener('pointercancel', endPointer);
-
-  lb.addEventListener('click', function (e) {
-    if (moved) { moved = false; return; }
-    if (e.target === lb) { close(); return; }
-    if (e.target === lbImg) {
-      var now = Date.now();
-      if (now - lastTap < 320) {
-        lastTap = 0;
-        if (s > 1.001) { reset(); } else { zoomAt(e.clientX, e.clientY, Math.min(2.5, MAX)); }
-      } else {
-        lastTap = now;
-      }
-    }
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=a.getAttribute('href');
+    if(id.length<2)return;
+    var el=document.querySelector(id);
+    if(!el)return;
+    e.preventDefault();
+    el.scrollIntoView({behavior:'smooth',block:'start'});
   });
-
-  lbImg.addEventListener('dragstart', function (e) { e.preventDefault(); });
-  closeBtn.addEventListener('click', close);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) { close(); } });
-
-  Array.prototype.forEach.call(shots, function (img) {
-    img.setAttribute('tabindex', '0');
-    img.setAttribute('role', 'button');
-    img.addEventListener('click', function () { open(img); });
-    img.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
-    });
-  });
-})();
+});
 </script>
-<script>
-(function () {
-  var hero = document.querySelector('video.mz-hero-video');
-  // tap on the hero: first tap gives sound, tap again mutes, tap when paused plays
-  var hcard = document.getElementById('mz-hero-card');
-  if (hero && hcard) {
-    hero.addEventListener('play', function () { hcard.classList.add('is-playing'); });
-    hero.addEventListener('pause', function () { hcard.classList.remove('is-playing'); });
-    hero.addEventListener('ended', function () { hcard.classList.remove('is-playing'); });
-    var hx = hcard.querySelector('.mz-vexpand');
-    var modal = document.getElementById('mz-vlb'), mv = document.getElementById('mz-vlb-video');
-    if (hx && modal && mv) {
-      hx.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        mv.poster = hero.poster; mv.src = hcard.getAttribute('data-src');
-        modal.hidden = false; document.body.classList.add('mz-vlb-open');
-        var cb = modal.querySelector('.mz-vlb-close'); if (cb) { cb.focus(); }
-        var pp = mv.play(); if (pp && pp.catch) { pp.catch(function () {}); }
-      });
-    }
-  }
-  if (hero) {
-    hero.addEventListener('click', function () {
-      if (hero.paused) { hero.muted = false; hero.volume = 1; var p = hero.play(); if (p && p.catch) { p.catch(function () {}); } }
-      else { hero.pause(); }
-    });
-  }
-  // one video at a time: starting any video stops and resets every other one and closes the lightbox player
-  document.addEventListener('play', function (e) {
-    var cur = e.target;
-    if (!cur || cur.tagName !== 'VIDEO') { return; }
-    var all = document.querySelectorAll('video');
-    for (var i = 0; i < all.length; i++) {
-      var v = all[i];
-      if (v === cur) { continue; }
-      try { if (!v.paused) { v.pause(); } if (v.currentTime) { v.currentTime = 0; } } catch (err) {}
-    }
-    var modal = document.getElementById('mz-vlb');
-    var mv = document.getElementById('mz-vlb-video');
-    if (modal && !modal.hidden && cur !== mv) {
-      var cb = modal.querySelector('.mz-vlb-close');
-      if (cb) { cb.click(); }
-    }
-  }, true);
-})();
-</script>
-<script>
-(function () {
-  var nodes = document.querySelectorAll('[data-mz-version]');
-  if (!nodes.length) { return; }
-  // الصفحة تقرأ download.json (النسخة المعروضة وزر التنزيل)، وتحديث البرنامج من داخل البرنامج
-  // يقرأ update.json وحده. الفصل مقصود: الصفحة ممكن تنزّل إصدار أحدث من اللي بيوصل لأجهزة المستخدمين.
-  fetch('download.json', { cache: 'no-store' })
-    .then(function (response) { return response.ok ? response.json() : null; })
-    .then(function (data) {
-      if (!data || !data.version) { return; }
-      nodes.forEach(function (node) { node.textContent = data.version; });
-      // زر التنزيل بياخد اسم الملف من البيان نفسه، فمستحيل الرقم اللي فوق يختلف عن الملف اللي بيتنزّل
-      var file = data.installer || ('Mizan-Windows-' + data.version + '.zip');
-      var links = document.querySelectorAll('[data-mz-download]');
-      for (var i = 0; i < links.length; i++) { links[i].setAttribute('href', file); }
-    })
-    .catch(function () { /* يبقى الرقم المكتوب في الصفحة كما هو */ });
-})();
-</script>
-</body></html>
+</body>
+</html>
