@@ -105,6 +105,12 @@ p{margin:0}
 .hero .lede{color:var(--muted);font-size:18px;margin-top:18px;max-width:46ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.hero-dl{margin-top:18px;font-size:15px}
+.hero-dl a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;border-bottom:1px solid rgba(15,95,87,.28);padding-bottom:2px}
+.hero-dl a:hover{border-color:var(--accent)}
+.hero-dl svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.trial-alt{display:inline-block;margin-top:14px;color:#c3ccd4;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.trial-alt:hover{color:#fff}
 .hero-facts span{display:inline-flex;align-items:center;gap:7px}
 .hero-facts svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:1.8}
 
@@ -145,20 +151,33 @@ p{margin:0}
 .prob p{color:var(--muted);font-size:15px;line-height:1.8}
 
 /* ---------- features ---------- */
-.slider{position:relative;max-width:780px;margin:0 auto}
-.slides{display:grid}
+.slider{position:relative;max-width:600px;margin:0 auto}
+.slides{display:grid;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.slides.is-dragging{cursor:grabbing}
+.slides.is-dragging .fslide{transition:none}
+.slides img{-webkit-user-drag:none;user-select:none}
 .fslide{
   grid-area:1/1;opacity:0;pointer-events:none;
   background:var(--white);border:1px solid var(--line);border-radius:16px;
   overflow:hidden;box-shadow:var(--shadow);
-  transition:opacity .4s ease;
+  transition:opacity .4s ease,transform .28s ease;
 }
 .fslide.is-active{opacity:1;pointer-events:auto}
-.fslide-shot{aspect-ratio:16/9;overflow:hidden;background:#eef0f2;border-bottom:1px solid var(--line)}
-.fslide-shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.fslide-body{padding:26px 30px 28px}
+.fslide-shot{overflow:hidden;background:#eef0f2;border-bottom:1px solid var(--line);aspect-ratio:16/9}
+.fslide-shot img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;
+  transform-origin:center center;
+  animation:kbZoom 18s ease-in-out infinite alternate;
+  animation-play-state:paused;
+}
+.fslide.is-active .fslide-shot img{animation-play-state:running}
+@keyframes kbZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){
+  .fslide-shot img{animation:none !important;transform:none !important}
+}
+.fslide-body{padding:24px 26px 26px}
 .fslide-body h3{font-size:19px}
-.fslide-body p{color:var(--muted);font-size:16px;margin-top:8px;max-width:78ch}
+.fslide-body p{color:var(--muted);font-size:15.5px;margin-top:8px}
 .slider-ctrl{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}
 .sbtn{
   width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);
@@ -355,14 +374,15 @@ p{margin:0}
               <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5Z"/></svg>
               شاهد البرنامج يعمل
             </a>
-            <!-- زر التحميل: مؤقتًا مخفي لحد ما الحزمة (2.5.50) ترفع على المستودع.
-                 لما ترفع: شيل style="display:none" و aria-hidden بس، واللينك تحت جاهز.
-                 ملاحظة: النسخة دي مؤقتة بلا مفاتيح توقيع، وبترجع تتشال لما الحزمة الموقّعة تطلع. -->
-            <a class="btn btn-accent" id="downloadBtn" href="Mizan-Windows-2.5.50.zip" style="display:none" aria-hidden="true">
-              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-              نزّل نسخة ويندوز
-            </a>
           </div>
+          <!-- زر التحميل مفعّل. النسخة الحالية 2.5.50 مؤقتة وبلا مفاتيح توقيع؛
+               لما الحزمة الموقّعة تطلع، غيّر اللينك هنا وفي زر قسم التجربة بس. -->
+          <p class="hero-dl">
+            <a id="downloadBtn" href="Mizan-Windows-2.5.50.zip">
+              <svg viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+              نزّل نسخة ويندوز — تجربة ١٤ يوم
+            </a>
+          </p>
           <div class="hero-facts">
             <span><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> ويندوز ١٠ و ١١ · ٦٤ بت</span>
             <span><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg> واجهة عربية بالكامل</span>
@@ -621,9 +641,12 @@ p{margin:0}
         <div>
           <h2>جرّب ميزان ١٤ يومًا على ملفات مكتبك.</h2>
           <p>ابدأ بملفين أو ثلاثة من ملفاتك الحقيقية. إن وجدت المكتب أوضح، أكمل. وإن لم يناسبك، فبياناتك تبقى معك.</p>
-          <a class="btn btn-accent" href="https://wa.me/201016530040" style="margin-top:24px">اطلب تجربة ١٤ يوم</a>
-          <!-- زر التحميل (التجربة): مؤقتًا مخفي لحد ما الحزمة ترفع. شيل display:none بس لما ترفع. -->
-          <a class="btn btn-ghost" id="downloadBtnTrial" href="Mizan-Windows-2.5.50.zip" style="display:none;margin-top:12px" aria-hidden="true">نزّل نسخة ويندوز</a>
+          <a class="btn btn-accent" id="downloadBtnTrial" href="Mizan-Windows-2.5.50.zip" style="margin-top:24px">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+            نزّل نسخة ويندوز
+          </a>
+          <div><a class="trial-alt" href="https://wa.me/201016530040">أو اطلب التجربة على واتساب</a></div>
+          <!-- نفس ملاحظة الهيرو: النسخة 2.5.50 مؤقتة، ويتغير اللينك هنا لما الحزمة الموقّعة تطلع. -->
         </div>
         <div class="trial-steps">
           <div><b>١</b> نزّل نسخة الويندوز</div>
@@ -723,6 +746,43 @@ p{margin:0}
     if(stopped||reduce) return;
     timer=setInterval(function(){ show(i+1); },5000);
   }
+  var track=root.querySelector('.slides');
+  var down=false,horiz=false,pid=null,sx=0,sy=0,dx=0;
+  function setOffset(px){
+    var a=slides[i];
+    a.style.transform=px?('translateX('+px+'px)'):'';
+  }
+  function endDrag(){
+    var wasHoriz=horiz;
+    down=false;horiz=false;
+    track.classList.remove('is-dragging');
+    setOffset(0);
+    if(wasHoriz&&Math.abs(dx)>50){ show(dx>0?i-1:i+1); }
+    dx=0;
+  }
+  track.addEventListener('pointerdown',function(e){
+    if(e.button!==undefined&&e.button!==0) return;
+    down=true;horiz=false;dx=0;pid=e.pointerId;sx=e.clientX;sy=e.clientY;
+    track.classList.add('is-dragging');
+  });
+  track.addEventListener('pointermove',function(e){
+    if(!down) return;
+    var mx=e.clientX-sx,my=e.clientY-sy;
+    if(!horiz){
+      if(Math.abs(mx)<8&&Math.abs(my)<8) return;
+      if(Math.abs(mx)<=Math.abs(my)){ down=false;track.classList.remove('is-dragging');setOffset(0);return; }
+      horiz=true;
+      stop();
+      try{ track.setPointerCapture(pid); }catch(err){}
+    }
+    dx=mx;
+    setOffset(dx*0.35);
+    if(e.cancelable) e.preventDefault();
+  },{passive:false});
+  track.addEventListener('pointerup',endDrag);
+  track.addEventListener('pointercancel',endDrag);
+  track.addEventListener('lostpointercapture',endDrag);
+
   root.addEventListener('pointerdown',stop,{passive:true});
   root.addEventListener('touchstart',stop,{passive:true});
   root.addEventListener('focusin',stop);
