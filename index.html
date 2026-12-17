@@ -155,6 +155,7 @@ p{margin:0}
 .slider{position:relative;max-width:600px;margin:0 auto}
 .slides{display:grid;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .slides.is-dragging{cursor:grabbing}
+.slides.is-dragging .fslide-shot img{pointer-events:none}
 .slides.is-dragging .fslide{transition:none}
 .slides img{-webkit-user-drag:none;user-select:none}
 .fslide{
@@ -168,13 +169,15 @@ p{margin:0}
 .fslide-shot img{
   width:100%;height:100%;object-fit:cover;object-position:top center;
   transform-origin:center center;
-  animation:kbZoom 18s ease-in-out infinite alternate;
+  pointer-events:none;-webkit-user-drag:none;
+  animation:kbZoom 6.5s ease-in-out infinite alternate;
   animation-play-state:paused;
 }
 .fslide.is-active .fslide-shot img{animation-play-state:running}
-@keyframes kbZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes kbZoom{from{transform:scale(1)}to{transform:scale(1.15)}}
+@keyframes kbZoomSoft{from{transform:scale(1)}to{transform:scale(1.06)}}
 @media (prefers-reduced-motion: reduce){
-  .fslide-shot img{animation:none !important;transform:none !important}
+  .fslide-shot img{animation-name:kbZoomSoft;animation-duration:7s}
 }
 .fslide-body{padding:24px 26px 26px}
 .fslide-body h3{font-size:19px}
@@ -770,20 +773,23 @@ p{margin:0}
   }
   var track=root.querySelector('.slides');
   var down=false,horiz=false,pid=null,sx=0,sy=0,dx=0;
+  var DEAD=40, COMMIT=80;
+  [].slice.call(root.querySelectorAll('.fslide-shot img')).forEach(function(im){ im.draggable=false; im.addEventListener('dragstart',function(e){ e.preventDefault(); }); });
   function setOffset(px){
     var a=slides[i];
     a.style.transform=px?('translateX('+px+'px)'):'';
   }
   function endDrag(){
-    var wasHoriz=horiz;
-    down=false;horiz=false;
+    var wasHoriz=horiz, d=dx;
+    down=false;horiz=false;pid=null;
     track.classList.remove('is-dragging');
     setOffset(0);
-    if(wasHoriz&&Math.abs(dx)>50){ show(dx>0?i-1:i+1); }
+    if(wasHoriz&&Math.abs(d)>=COMMIT){ show(d>0?i-1:i+1); }
     dx=0;
   }
+  track.addEventListener('dragstart',function(e){ e.preventDefault(); });
   track.addEventListener('pointerdown',function(e){
-    if(e.button!==undefined&&e.button!==0) return;
+    if(e.pointerType==='mouse'&&e.button!==0) return;
     down=true;horiz=false;dx=0;pid=e.pointerId;sx=e.clientX;sy=e.clientY;
     track.classList.add('is-dragging');
   });
@@ -795,15 +801,16 @@ p{margin:0}
       if(Math.abs(mx)<=Math.abs(my)){ down=false;track.classList.remove('is-dragging');setOffset(0);return; }
       horiz=true;
       stop();
-      try{ track.setPointerCapture(pid); }catch(err){}
+      if(e.pointerType!=='touch'){ try{ track.setPointerCapture(pid); }catch(err){} }
     }
-    dx=mx;
-    setOffset(dx*0.35);
     if(e.cancelable) e.preventDefault();
+    dx=mx;
+    var over=Math.abs(mx)-DEAD;
+    setOffset(over>0?(mx>0?over:-over)*0.7:0);
   },{passive:false});
   track.addEventListener('pointerup',endDrag);
   track.addEventListener('pointercancel',endDrag);
-  track.addEventListener('lostpointercapture',endDrag);
+  track.addEventListener('lostpointercapture',function(e){ if(e.target===track) endDrag(); });
 
   root.addEventListener('pointerdown',stop,{passive:true});
   root.addEventListener('touchstart',stop,{passive:true});
