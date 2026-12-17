@@ -174,8 +174,8 @@ p{margin:0}
   animation-play-state:paused;
 }
 .fslide.is-active .fslide-shot img{animation-play-state:running}
-@keyframes kbZoom{from{transform:scale(1)}to{transform:scale(1.15)}}
-@keyframes kbZoomSoft{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes kbZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes kbZoomSoft{from{transform:scale(1)}to{transform:scale(1.05)}}
 @media (prefers-reduced-motion: reduce){
   .fslide-shot img{animation-name:kbZoomSoft;animation-duration:7s}
 }
@@ -748,8 +748,7 @@ p{margin:0}
   var slides=[].slice.call(root.querySelectorAll('.fslide'));
   var dots=[].slice.call(root.querySelectorAll('.sdot'));
   var count=root.querySelector('.slider-count');
-  var i=0, timer=null, stopped=false;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i=0, timer=null, resumeTimer=null;
 
   function show(n){
     i=((n%slides.length)+slides.length)%slides.length;
@@ -765,11 +764,15 @@ p{margin:0}
     if(count) count.textContent=(i+1)+' / '+slides.length;
   }
   function clearTimer(){ if(timer){ clearInterval(timer); timer=null; } }
-  function stop(){ stopped=true; clearTimer(); }
   function start(){
     clearTimer();
-    if(stopped||reduce) return;
     timer=setInterval(function(){ show(i+1); },5000);
+  }
+  /* أي تفاعل بيوقف التقليب، وبيرجع لوحده بعد 8 ثواني من آخر تفاعل */
+  function stop(){
+    clearTimer();
+    if(resumeTimer) clearTimeout(resumeTimer);
+    resumeTimer=setTimeout(function(){ resumeTimer=null; show(i+1); start(); },8000);
   }
   var track=root.querySelector('.slides');
   var down=false,horiz=false,pid=null,sx=0,sy=0,dx=0;
@@ -785,6 +788,7 @@ p{margin:0}
     track.classList.remove('is-dragging');
     setOffset(0);
     if(wasHoriz&&Math.abs(d)>=COMMIT){ show(d>0?i-1:i+1); }
+    if(wasHoriz) stop();
     dx=0;
   }
   track.addEventListener('dragstart',function(e){ e.preventDefault(); });
@@ -815,8 +819,6 @@ p{margin:0}
   root.addEventListener('pointerdown',stop,{passive:true});
   root.addEventListener('touchstart',stop,{passive:true});
   root.addEventListener('focusin',stop);
-  root.addEventListener('mouseenter',function(){ clearTimer(); });
-  root.addEventListener('mouseleave',function(){ if(!stopped) start(); });
   root.addEventListener('keydown',function(e){
     if(e.key==='ArrowLeft'){ stop(); show(i+1); }
     if(e.key==='ArrowRight'){ stop(); show(i-1); }
@@ -831,7 +833,7 @@ p{margin:0}
     d.addEventListener('click',function(){ stop(); show(k); });
   });
   document.addEventListener('visibilitychange',function(){
-    if(document.hidden){ clearTimer(); } else { start(); }
+    if(document.hidden){ clearTimer(); if(resumeTimer){ clearTimeout(resumeTimer); resumeTimer=null; } } else { start(); }
   });
   show(0); start();
 })();
