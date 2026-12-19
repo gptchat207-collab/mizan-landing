@@ -64,7 +64,7 @@
 .album-head.is-swap{animation:album-fade .45s ease}
 @keyframes album-fade{from{opacity:0}to{opacity:1}}
 .album-stage{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:2px}
-.album-frame{position:relative;width:min(780px,64vw);aspect-ratio:16/10;border:1px solid #d9d2c3;border-radius:12px;background:#fff;overflow:hidden}
+.album-frame{position:relative;width:min(512px,40vw);aspect-ratio:16/10;border:1px solid #d9d2c3;border-radius:12px;background:#fff;overflow:hidden}
 .album-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .5s ease;pointer-events:none}
 .album-slide.is-active{opacity:1;pointer-events:auto}
 .album-slide picture{display:contents}
@@ -75,7 +75,7 @@
 .album-dots button{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:#c3b7a3;cursor:pointer}
 .album-dots button[aria-selected=true]{width:22px;background:#8a6f2e}
 .album-thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:9px}
-.album-thumbs button{width:110px;padding:0;border:1px solid #ddd4c4;border-radius:8px;background:#fff;overflow:hidden;cursor:pointer;opacity:.65;line-height:0}
+.album-thumbs button{width:88px;padding:0;border:1px solid #ddd4c4;border-radius:8px;background:#fff;overflow:hidden;cursor:pointer;opacity:.65;line-height:0}
 .album-thumbs button:hover{opacity:.85}
 .album-thumbs button.is-active{opacity:1;border-color:#8a6f2e}
 .album-thumbs img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
@@ -86,10 +86,10 @@
  .album-head{padding-inline:17px;min-height:70px}
  .album-title{font-size:20px}
  .album-desc{font-size:13px}
- .album-frame{width:100%;aspect-ratio:16/10}
+ .album-frame{width:90%;aspect-ratio:16/10}
  .album-arrow{display:none}
  .album-thumbs{gap:8px}
- .album-thumbs button{width:100px}
+ .album-thumbs button{width:88px}
  .walkthrough{margin-top:14px;padding-inline:17px}
  .hero-shot{margin-inline:-17px;max-width:none}
  .hero-shot .shot-head{padding-inline:17px}
