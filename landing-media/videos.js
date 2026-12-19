@@ -1,4 +1,4 @@
-const clips=[["لوحة المتابعة", "videos/v34-dashboard.mp4"], ["ملفات القضايا", "videos/v31-files.mp4"], ["رول الجلسات", "videos/v32-hearings.mp4"], ["الموكلون والتوكيلات", "videos/v30-clients.mp4"], ["الأتعاب والحسابات", "videos/v33-fees.mp4"], ["العملاء المحتملون", "videos/v29-leads.mp4"], ["المهام الإدارية", "videos/v28-tasks.mp4"], ["الإعدادات والأمان", "videos/v37-settings.mp4"]];
+const clips=[["مقدمة", "videos/v0-intro.mp4"], ["لوحة المتابعة", "videos/v34-dashboard.mp4"], ["ملفات القضايا", "videos/v31-files.mp4"], ["رول الجلسات", "videos/v32-hearings.mp4"], ["الموكلون والتوكيلات", "videos/v30-clients.mp4"], ["الأتعاب والحسابات", "videos/v33-fees.mp4"], ["العملاء المحتملون", "videos/v29-leads.mp4"], ["المهام الإدارية", "videos/v28-tasks.mp4"], ["الإعدادات والأمان", "videos/v37-settings.mp4"]];
 const base='https://gptchat207-collab.github.io/mizan-landing/';
 const tray=document.querySelector('#chapters');
 const video=document.querySelector('#player');
