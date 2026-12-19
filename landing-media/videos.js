@@ -2,7 +2,6 @@ const clips=[["مقدمة", "videos/v0-intro.mp4"], ["لوحة المتابعة"
 const base='https://gptchat207-collab.github.io/mizan-landing/';
 const tray=document.querySelector('#chapters');
 const video=document.querySelector('#player');
-const playBtn=document.querySelector('#video-play');
 if(tray&&video){
   const buttons=[];
   const select=(btn,name,path)=>{
@@ -14,14 +13,13 @@ if(tray&&video){
   for(const [name,path] of clips){
     const b=document.createElement('button');
     b.type='button';
-    b.textContent=name;
+    const mark=document.createElement('span');
+    mark.className='ch-play';
+    mark.setAttribute('aria-hidden','true');
+    b.append(mark,name);
     b.setAttribute('aria-pressed','false');
     b.addEventListener('click',()=>select(b,name,path));
     tray.append(b);
     buttons.push(b);
   }
-  if(playBtn)playBtn.addEventListener('click',()=>{
-    const current=buttons.find(b=>b.getAttribute('aria-pressed')==='true');
-    (current||buttons[0]).click();
-  });
 }
