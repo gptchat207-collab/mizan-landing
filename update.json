@@ -1,9 +1,9 @@
 {
-  "version": "2.5.51",
-  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.51.zip",
-  "sha256": "e323a64f2f38f715c5485a11ad5133810ad7cf03f351f182cb70dc5098407530",
-  "size": 1643455,
+  "version": "2.5.52",
+  "url": "https://gptchat207-collab.github.io/mizan-landing/Mizan-Update-2.5.52.zip",
+  "sha256": "82bd2775f18e0ca03c3fdf2e07feeb4c2b83188610147dad4a1c575a432e00ac",
+  "size": 1649448,
   "minNode": "20.17.0",
-  "installer": "Mizan-Windows-2.5.51.zip",
-  "notes": "التحديث يقبل بياناً غير موقّع مؤقتاً حتى تُضاف مفاتيح التوقيع؛ والتوقيع الغلط أو التلاعب مرفوض، والإصدار الأقدم مرفوض."
+  "installer": "Mizan-Windows-2.5.52.zip",
+  "notes": "وضع إخفاء البيانات: شاشة أقسام بلا بيانات، ومحدّد «ظاهر/مخفي» في الهيدر، وبحث داخل القسم يعرض النتائج بجدول القسم؛ وثيم رابع «كحلي ذهبي»؛ وحذف البحث الشامل. والبيان غير الموقّع مقبول مؤقتاً حتى تُضاف مفاتيح التوقيع."
 }
