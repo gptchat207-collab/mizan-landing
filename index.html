@@ -152,5 +152,14 @@
 </section>
 
 <footer class="wrap foot"><span>ميزان · برنامج إدارة مكاتب المحاماة</span></footer>
+<button class="to-top" id="toTop" type="button" aria-label="إلى أعلى الصفحة" data-shown="false" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
 <script src="landing-media/videos.js?v=4" defer></script>
-<script src="landing-media/gallery.js?v=2" defer></script></body></html>
+<script src="landing-media/gallery.js?v=2" defer></script>
+<script>(function(){var b=document.getElementById("toTop");if(!b)return;var on=false,idle=false,t=null;
+var mq=window.matchMedia("(max-width:760px)");
+function paint(){var y=window.pageYOffset||document.documentElement.scrollTop||0;var show=y>480&&!(mq.matches&&idle);
+if(show!==on){on=show;b.setAttribute("data-shown",show?"true":"false");b.tabIndex=show?0:-1;}}
+function upd(){idle=false;paint();if(t)clearTimeout(t);
+if(mq.matches){t=setTimeout(function(){idle=true;paint();},1800);}}
+window.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();
+b.addEventListener("click",function(){var r=window.matchMedia("(prefers-reduced-motion:reduce)").matches;window.scrollTo({top:0,left:0,behavior:r?"auto":"smooth"});});})();</script></body></html>
