@@ -330,9 +330,9 @@ section[id]{scroll-margin-top:78px}
 }
 
 /* ===== زر العودة إلى أعلى الصفحة ===== */
-.to-top{position:fixed;inset-block-end:22px;inset-inline-end:22px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:var(--gold-light);border:1px solid rgba(230,201,141,.45);box-shadow:0 12px 26px -14px rgba(12,26,43,.65);cursor:pointer;padding:0;z-index:60;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease,background .2s ease}
+.to-top{position:fixed;inset-block-end:22px;inset-inline-start:22px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:var(--gold-light);border:1px solid rgba(230,201,141,.45);box-shadow:0 12px 26px -14px rgba(12,26,43,.65);cursor:pointer;padding:0;z-index:60;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease,background .2s ease}
 .to-top[data-shown="true"]{opacity:1;visibility:visible;transform:none}
 .to-top:hover{background:var(--navy-2);color:#fff}
 .to-top:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
-@media (max-width:760px){.to-top{width:36px;height:36px;inset-block-end:12px;inset-inline-end:12px;border-color:rgba(230,201,141,.5);box-shadow:0 8px 18px -12px rgba(12,26,43,.7)}}
+@media (max-width:760px){.to-top{width:36px;height:36px;inset-block-end:12px;inset-inline-start:12px;border-color:rgba(230,201,141,.5);box-shadow:0 8px 18px -12px rgba(12,26,43,.7)}}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
